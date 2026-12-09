@@ -1,0 +1,93 @@
+/*
+  Type: sizes, weights and line heights. Layout lives in layout.css, colour in color.css.
+
+  Typefaces are registered in astro.config.mjs, which exposes each one as a
+  CSS variable. To try another pairing, point the two roles below at
+  different variables; nothing else needs to move.
+
+  Three levels only:
+    statement  large serif, medium weight, tight
+    text       names, project lines, links
+    meta       years, smaller and muted
+*/
+
+:root {
+  --font-display: var(--font-newsreader);
+  --font-text: var(--font-geist);
+
+  /*
+    The statement is sized from the intro column's width (cqi), so it always
+    sets in four lines. In one column it stops at 36px, which is the size the
+    two-column layout starts from, so nothing jumps where the layouts meet.
+    The name follows the statement at 40% of its size, never below 18px.
+  */
+  --size-statement: clamp(1.75rem, 8.5cqi, 2.25rem);
+  --size-name: max(1.125rem, calc(var(--size-statement) * 0.4));
+  --size-text: 1rem;
+  --size-meta: 0.875rem;
+}
+
+/* Two columns: the statement keeps growing with its column, up to 60px. */
+@media (min-width: 64rem) {
+  :root {
+    --size-statement: clamp(1.75rem, 8.5cqi, 3.75rem);
+  }
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-text);
+  font-size: var(--size-text);
+  line-height: 1.5;
+  color: var(--tone-text);
+}
+
+h1 {
+  font-family: var(--font-display);
+  font-size: var(--size-statement);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+/* The name shares the statement's typeface, at well under half its size. */
+.identity {
+  font-family: var(--font-display);
+  font-size: var(--size-name);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+/* Company names carry weight, not size: same size as the lines beneath them. */
+h2 {
+  font-size: var(--size-text);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.company-head p {
+  font-size: var(--size-meta);
+  color: var(--tone-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* One treatment for every link: text tone and a quiet dotted underline. Hover colour is in color.css. */
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);
+}
+
+a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+  border-radius: 2px;
+}

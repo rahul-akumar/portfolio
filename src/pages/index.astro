@@ -1,0 +1,124 @@
+---
+// Layout lives in layout.css, type in type.css, colour in color.css.
+// Fonts are set up in astro.config.mjs.
+import { Font } from "astro:assets";
+import "../styles/layout.css";
+import "../styles/type.css";
+import "../styles/color.css";
+
+// Whole years since the first design role (June 2014), worked out at build time
+// so the statement never goes stale.
+const careerStart = new Date(2014, 5, 1);
+const today = new Date();
+const anniversary = new Date(today.getFullYear(), careerStart.getMonth(), careerStart.getDate());
+const yearsOfExperience =
+  today.getFullYear() - careerStart.getFullYear() - (today < anniversary ? 1 : 0);
+
+// Work grouped by company, newest first, so the list doubles as experience.
+// Every project links to its case study; a row without an href is plain text.
+// Dialpad figures come from each case study's outcomes section.
+const companies = [
+  {
+    name: "Motive",
+    period: "2026 - present",
+    projects: [
+      {
+        title: "Created Compliance Hub, a new product line for the UK",
+        href: "/case-studies/motive-compliance-hub",
+      },
+      {
+        title: "Created Security Hub, a new product line for Mexico",
+        href: "/case-studies/motive-security-hub",
+      },
+      {
+        title: "Designed internationalization for all regions",
+        href: "/case-studies/motive-internationalization",
+      },
+      {
+        title: "Designed Recovery Mode for the US",
+        href: "/case-studies/motive-recovery-mode",
+      },
+    ],
+  },
+  {
+    name: "Dialpad",
+    period: "2023 - 2025",
+    projects: [
+      {
+        title: "Grew integration adoption by half, to 38% of orgs",
+        href: "/case-studies/dialpad-ucaas",
+      },
+      {
+        title: "Nearly doubled CTI adoption, to 76% of users",
+        href: "/case-studies/dialpad-cti",
+      },
+      {
+        title: "Cut time to transfer a call by 21%",
+        href: "/case-studies/dialpad-call-bar",
+      },
+    ],
+  },
+  {
+    // Earlier roles, kept to one line in the same shape as the groups above.
+    name: "Previously",
+    period: "2014 - 2023",
+    projects: [{ title: "Airtel, Verizon, Grant Thornton, GlobalLogic" }],
+  },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rahul Kumar - Product designer</title>
+    <meta name="description" content="Rahul Kumar product designer portfolio." />
+    <meta name="theme-color" content="#f5f1e8" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="canonical" href={Astro.site} />
+    <Font cssVariable="--font-newsreader" preload />
+    <Font cssVariable="--font-geist" preload />
+  </head>
+  <body>
+    <header class="intro">
+      <p class="identity">Rahul Kumar</p>
+      <h1>
+        Senior product designer with {yearsOfExperience} years in B2B SaaS, from new product lines to
+        products at scale.
+      </h1>
+    </header>
+
+    <main id="work" class="work">
+      {
+        companies.map((company) => (
+          <section class="company">
+            <div class="company-head">
+              <h2>{company.name}</h2>
+              <p>{company.period}</p>
+            </div>
+            <ul class="projects">
+              {company.projects.map((project) => (
+                <li>
+                  {project.href ? (
+                    <a href={project.href}>{project.title}</a>
+                  ) : (
+                    <span>{project.title}</span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+    </main>
+
+    <footer id="contact" class="contact" aria-label="Contact">
+      <ul>
+        <li><a href="mailto:rahulakumar93@gmail.com">Mail</a></li>
+        <li><a href="https://www.linkedin.com/in/rahul-akumar">LinkedIn</a></li>
+        <li><a href="/rahul-resume.pdf">Resume</a></li>
+      </ul>
+    </footer>
+  </body>
+</html>

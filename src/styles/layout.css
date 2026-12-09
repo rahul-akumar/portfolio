@@ -1,0 +1,168 @@
+/*
+  Layout only: grid, spacing, measure and breakpoints.
+  Type sizes and weights live in type.css, colour in color.css.
+
+  Three parts, in reading order: intro (name and statement), work
+  (companies and their projects), contact (links).
+
+  Small and medium screens: the parts stack in that order in one column,
+  capped to a readable measure, with the contact links last.
+
+  Wide screens (64rem and up): two blocks side by side on one midline.
+  Left: intro with the contact links directly beneath it. Right: work.
+  Nothing is pinned to a corner.
+  Breakpoints are in rem so zoomed text falls back to one column.
+*/
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  --page-padding: clamp(1.25rem, 5vw, 4rem);
+  --section-gap: clamp(2.5rem, 7vw, 4rem);
+
+  display: grid;
+  grid-template-columns: minmax(0, 40rem);
+  justify-content: center;
+  align-content: center;
+  gap: var(--section-gap);
+  min-height: 100dvh;
+  max-width: 90rem;
+  margin: 0 auto;
+  padding: var(--page-padding);
+  overflow-wrap: break-word;
+}
+
+/* Spacing comes from gaps, not default margins. */
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+
+.intro,
+.work,
+.company {
+  display: grid;
+  align-content: start;
+}
+
+/*
+  The intro is a size container so the name and statement can scale from
+  this column's width (see type.css). The name sits close above the statement.
+*/
+.intro {
+  container-type: inline-size;
+}
+
+/* The measure matches the size rule in type.css, so the statement keeps its four-line shape in any column. */
+.intro h1 {
+  max-width: 11.8em;
+  margin-top: 0.75rem;
+  text-wrap: balance;
+}
+
+/* More space between companies than between the rows inside one. */
+.work {
+  gap: 2.5rem;
+}
+
+.company {
+  gap: 0.25rem;
+}
+
+/* Company row: name, then its years right beside it. */
+.company-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.125rem 0.75rem;
+}
+
+.projects,
+.contact ul {
+  padding: 0;
+  list-style: none;
+}
+
+/* When a project line has to wrap, split it evenly instead of orphaning a word. */
+.projects {
+  text-wrap: balance;
+}
+
+.contact ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+
+/*
+  Rows are 44px tall by default so links are comfortable tap targets.
+  Unlinked rows get the same height so the lists keep one rhythm.
+*/
+/* Each row hugs its text, so a link is only as wide as its words. */
+.projects li {
+  display: flex;
+}
+
+.projects li > a,
+.projects li > span,
+.contact a {
+  display: flex;
+  align-items: center;
+}
+
+.projects li > a,
+.projects li > span,
+.contact a {
+  min-height: 2.75rem;
+  padding-block: 0.625rem; /* keeps wrapped two-line rows apart from their neighbours */
+}
+
+/* With a mouse or trackpad the rows can sit closer together. */
+@media (hover: hover) and (pointer: fine) {
+  .projects li > a,
+  .projects li > span,
+  .contact a {
+    min-height: 0;
+    padding-block: 0.25rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  /*
+    Left takes the spare width; right is sized to the work list.
+    Intro and contact meet at the row boundary, so they read as one block,
+    and work spans both rows. Any spare height is shared equally by the two
+    rows, which keeps the left block and the work list on the same midline.
+  */
+  body {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 28rem);
+    grid-template-areas:
+      "intro   work"
+      "contact work";
+    justify-content: normal;
+    column-gap: clamp(2.5rem, -4rem + 12vw, 8rem); /* tighter where the layout begins, so the left column starts wider */
+    row-gap: 1.5rem;
+  }
+
+  .intro {
+    grid-area: intro;
+    align-self: end;
+  }
+
+  .contact {
+    grid-area: contact;
+    align-self: start;
+  }
+
+  .work {
+    grid-area: work;
+    align-self: center;
+  }
+}

@@ -1,0 +1,34 @@
+/*
+  Colour: one background, two text tones, and one accent.
+
+  The accent has a single meaning: "this responds to you". It appears only
+  while a link is hovered, pressed or focused, so the page at rest has no
+  colour at all. Accent on the background is 4.8:1 (passes WCAG AA for text).
+
+  Text is an ink navy: blue-black ink on cream paper. The muted tone is a
+  grey-blue from the same family so the years belong to the text.
+  Contrast on the background: text 14.2:1, muted 5.3:1 (both pass WCAG AA).
+*/
+
+:root {
+  --color-bg: #f5f1e8;
+  --tone-text: #15213b;
+  --tone-muted: #5c6475;
+  --color-accent: #c03d18;
+
+  color-scheme: light;
+}
+
+html {
+  background: var(--color-bg);
+}
+
+a:hover,
+a:active {
+  color: var(--color-accent);
+  text-decoration-color: var(--color-accent);
+}
+
+a:focus-visible {
+  outline-color: var(--color-accent);
+}
