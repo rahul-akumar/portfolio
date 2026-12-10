@@ -1,9 +1,10 @@
 /*
-  Colour: one background, two text tones, and one accent.
+  Colour: one background, two text tones, one hairline and one accent.
 
   The accent has a single meaning: "this responds to you". It appears only
   while a link is hovered, pressed or focused, so the page at rest has no
-  colour at all. Accent on the background is 4.8:1 (passes WCAG AA for text).
+  colour at all. Hover applies only where there is a real pointer: on a
+  touch screen a tapped link would otherwise stay coloured afterwards. Accent on the background is 4.8:1 (passes WCAG AA for text).
 
   Text is an ink navy: blue-black ink on cream paper. The muted tone is a
   grey-blue from the same family so the years belong to the text.
@@ -14,6 +15,7 @@
   --color-bg: #f5f1e8;
   --tone-text: #15213b;
   --tone-muted: #5c6475;
+  --tone-rule: color-mix(in srgb, var(--tone-text) 22%, transparent); /* the hairline between my name and the links on wide screens */
   --color-accent: #c03d18;
 
   color-scheme: light;
@@ -23,10 +25,20 @@ html {
   background: var(--color-bg);
 }
 
-a:hover,
+.intro::before {
+  background: var(--tone-rule);
+}
+
 a:active {
   color: var(--color-accent);
   text-decoration-color: var(--color-accent);
+}
+
+@media (hover: hover) {
+  a:hover {
+    color: var(--color-accent);
+    text-decoration-color: var(--color-accent);
+  }
 }
 
 a:focus-visible {

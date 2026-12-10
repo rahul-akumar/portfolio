@@ -2,15 +2,18 @@
   Layout only: grid, spacing, measure and breakpoints.
   Type sizes and weights live in type.css, colour in color.css.
 
-  Three parts, in reading order: intro (name and statement), work
-  (companies and their projects), contact (links).
+  Two parts, in reading order: intro (name and contact links on one line,
+  then the title and a line of text under it) and work (companies and
+  their projects).
 
-  Small and medium screens: the parts stack in that order in one column,
-  capped to a readable measure, with the contact links last.
+  Small and medium screens: the two stack in one column, capped to a
+  readable measure, with a wide gap between them.
 
-  Wide screens (64rem and up): two blocks side by side on one midline.
-  Left: intro with the contact links directly beneath it. Right: work.
-  Nothing is pinned to a corner.
+  Wide screens (64rem and up): two blocks side by side, sharing a top and
+  a bottom edge.
+  Left: intro. Its first line is level with the first company; the title
+  sits at the foot, and the line under it is level with the last work line.
+  Right: work. Nothing is pinned to a corner of the window.
   Breakpoints are in rem so zoomed text falls back to one column.
 */
 
@@ -22,17 +25,18 @@
 
 body {
   --page-padding: clamp(1.25rem, 5vw, 4rem);
-  --section-gap: clamp(2.5rem, 7vw, 4rem);
+  --row-pad: 0.625rem; /* space above and below the text of a link row */
 
   display: grid;
   grid-template-columns: minmax(0, 40rem);
   justify-content: center;
   align-content: center;
-  gap: var(--section-gap);
+  gap: 1.5rem;
   min-height: 100dvh;
   max-width: 90rem;
   margin: 0 auto;
   padding: var(--page-padding);
+  padding-block: max(var(--page-padding), 3rem); /* a phone page is taller than the screen, so it needs its own room at the top */
   overflow-wrap: break-word;
 }
 
@@ -53,23 +57,68 @@ ul {
 }
 
 /*
-  The intro is a size container so the name and statement can scale from
-  this column's width (see type.css). The name sits close above the statement.
+  The intro is a size container so the title can scale from this
+  column's width (see type.css).
+
+  Its first line spans the column: the name at the left edge and the
+  contact links at the right. The title follows underneath, set a little
+  apart so the line reads as a header above it, with its supporting line
+  close beneath.
 */
 .intro {
   container-type: inline-size;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 1.25rem;
 }
 
-/* The measure matches the size rule in type.css, so the statement keeps its four-line shape in any column. */
+.identity {
+  grid-area: 1 / 1;
+  align-self: baseline;
+}
+
+/* The links keep their tap height without making the first line taller than the name. */
+.contact {
+  grid-area: 1 / 2;
+  align-self: baseline;
+  justify-self: end;
+  margin-block: calc(-1 * var(--row-pad));
+}
+
 .intro h1 {
-  max-width: 11.8em;
-  margin-top: 0.75rem;
-  text-wrap: balance;
+  grid-area: 2 / 1 / 3 / -1;
+  margin-top: 1.75rem;
 }
 
-/* More space between companies than between the rows inside one. */
+/* No extra gap: the space under the title's own line is enough to hold the two together as one lockup. */
+.supporting {
+  grid-area: 3 / 1 / 4 / -1;
+}
+
+/* Too narrow for name and links side by side: the links take their own line. */
+@media (max-width: 22.4rem) {
+  .contact {
+    grid-area: 2 / 1 / 3 / -1;
+    justify-self: start;
+    margin-block: 0;
+  }
+
+  .intro h1 {
+    grid-row: 3;
+    margin-top: 0.75rem;
+  }
+
+  .supporting {
+    grid-row: 4;
+  }
+}
+
+/*
+  More space between companies than between the rows inside one, and more
+  again between the intro and the work list.
+*/
 .work {
-  gap: 2.5rem;
+  gap: 2rem;
+  margin-top: 1.5rem;
 }
 
 .company {
@@ -90,15 +139,24 @@ ul {
   list-style: none;
 }
 
-/* When a project line has to wrap, split it evenly instead of orphaning a word. */
+/*
+  When a project line has to wrap, it breaks after a comma: each phrase
+  holds together as one unit. A phrase too long for the line still wraps
+  inside itself, split evenly instead of orphaning a word.
+*/
 .projects {
   text-wrap: balance;
+}
+
+.phrase {
+  display: inline-block;
+  text-decoration: inherit; /* an inline-block does not pick up its link's underline by itself */
 }
 
 .contact ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 1.5rem;
+  gap: 0 1rem;
 }
 
 /*
@@ -110,8 +168,12 @@ ul {
   display: flex;
 }
 
+/* Project rows stay plain blocks so their phrases can wrap; the padding below centres the text. */
 .projects li > a,
-.projects li > span,
+.projects li > span {
+  display: block;
+}
+
 .contact a {
   display: flex;
   align-items: center;
@@ -121,48 +183,79 @@ ul {
 .projects li > span,
 .contact a {
   min-height: 2.75rem;
-  padding-block: 0.625rem; /* keeps wrapped two-line rows apart from their neighbours */
+  padding-block: var(--row-pad); /* keeps wrapped two-line rows apart from their neighbours */
 }
 
 /* With a mouse or trackpad the rows can sit closer together. */
 @media (hover: hover) and (pointer: fine) {
+  body {
+    --row-pad: 0.25rem;
+  }
+
   .projects li > a,
   .projects li > span,
   .contact a {
     min-height: 0;
-    padding-block: 0.25rem;
   }
 }
 
 @media (min-width: 64rem) {
   /*
     Left takes the spare width; right is sized to the work list.
-    Intro and contact meet at the row boundary, so they read as one block,
-    and work spans both rows. Any spare height is shared equally by the two
-    rows, which keeps the left block and the work list on the same midline.
+    The intro is as tall as the work list. Its first line sits on the
+    first company's line, and the title is pushed to the foot.
+
+    With the title that far below, a hairline fills the space between
+    the name and the links so the two ends still read as one line.
   */
   body {
     grid-template-columns: minmax(0, 1fr) minmax(0, 28rem);
-    grid-template-areas:
-      "intro   work"
-      "contact work";
+    grid-template-areas: "intro work";
     justify-content: normal;
     column-gap: clamp(2.5rem, -4rem + 12vw, 8rem); /* tighter where the layout begins, so the left column starts wider */
-    row-gap: 1.5rem;
   }
 
   .intro {
     grid-area: intro;
-    align-self: end;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: auto 1fr auto;
+    align-content: stretch;
+  }
+
+  .intro::before {
+    content: "";
+    grid-area: 1 / 2;
+    align-self: center;
+    height: 1px;
   }
 
   .contact {
-    grid-area: contact;
-    align-self: start;
+    grid-area: 1 / 3;
+  }
+
+  .contact ul {
+    column-gap: 1.5rem;
+  }
+
+  .intro h1 {
+    align-self: end;
+    margin-top: 2rem;
+  }
+
+  /*
+    The line under the title has the same type as a work line, so lifting
+    it by a row's padding puts the two on one baseline. The title is
+    larger here, so the line is pulled up a little to stay tucked under it.
+  */
+  .supporting {
+    margin-top: -0.25rem;
+    margin-bottom: var(--row-pad);
   }
 
   .work {
     grid-area: work;
     align-self: center;
+    gap: 2.5rem;
+    margin-top: 0;
   }
 }

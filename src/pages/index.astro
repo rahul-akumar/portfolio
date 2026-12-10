@@ -65,6 +65,11 @@ const companies = [
     projects: [{ title: "Airtel, Verizon, Grant Thornton, GlobalLogic" }],
   },
 ];
+
+// A title is split at its commas so that, when it has to wrap, it breaks
+// after a comma instead of mid-phrase (see .phrase in layout.css).
+const phrases = (title: string) =>
+  title.split(", ").map((part, i, all) => (i < all.length - 1 ? `${part},` : part));
 ---
 
 <!doctype html>
@@ -83,10 +88,15 @@ const companies = [
   <body>
     <header class="intro">
       <p class="identity">Rahul Kumar</p>
-      <h1>
-        Senior product designer with {yearsOfExperience} years in B2B SaaS, from new product lines to
-        products at scale.
-      </h1>
+      <nav id="contact" class="contact" aria-label="Contact">
+        <ul>
+          <li><a href="mailto:rahulakumar93@gmail.com">Mail</a></li>
+          <li><a href="https://www.linkedin.com/in/rahul-akumar">LinkedIn</a></li>
+          <li><a href="/rahul-resume.pdf">Resume</a></li>
+        </ul>
+      </nav>
+      <h1>Product designer</h1>
+      <p class="supporting">{yearsOfExperience} years designing B2B SaaS</p>
     </header>
 
     <main id="work" class="work">
@@ -101,9 +111,21 @@ const companies = [
               {company.projects.map((project) => (
                 <li>
                   {project.href ? (
-                    <a href={project.href}>{project.title}</a>
+                    <a href={project.href}>
+                      {phrases(project.title).map((phrase) => (
+                        <>
+                          <span class="phrase">{phrase}</span>{" "}
+                        </>
+                      ))}
+                    </a>
                   ) : (
-                    <span>{project.title}</span>
+                    <span>
+                      {phrases(project.title).map((phrase) => (
+                        <>
+                          <span class="phrase">{phrase}</span>{" "}
+                        </>
+                      ))}
+                    </span>
                   )}
                 </li>
               ))}
@@ -112,13 +134,5 @@ const companies = [
         ))
       }
     </main>
-
-    <footer id="contact" class="contact" aria-label="Contact">
-      <ul>
-        <li><a href="mailto:rahulakumar93@gmail.com">Mail</a></li>
-        <li><a href="https://www.linkedin.com/in/rahul-akumar">LinkedIn</a></li>
-        <li><a href="/rahul-resume.pdf">Resume</a></li>
-      </ul>
-    </footer>
   </body>
 </html>

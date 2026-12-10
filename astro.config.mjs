@@ -7,6 +7,8 @@ const local = fontProviders.local();
 
 export default defineConfig({
   site: "https://rahul-akumar.vercel.app",
+  // The dev toolbar is off so local previews show the page with nothing over it.
+  devToolbar: { enabled: false },
   fonts: [
     {
       // The statement.

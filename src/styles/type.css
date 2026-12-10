@@ -6,8 +6,9 @@
   different variables; nothing else needs to move.
 
   Three levels only:
-    statement  large serif, medium weight, tight
-    text       names, project lines, links
+    statement  the title: large serif, regular weight, tight
+    text       names (mine and the companies'), the line under the title,
+               project lines, links
     meta       years, smaller and muted
 */
 
@@ -16,22 +17,14 @@
   --font-text: var(--font-geist);
 
   /*
-    The statement is sized from the intro column's width (cqi), so it always
-    sets in four lines. In one column it stops at 36px, which is the size the
-    two-column layout starts from, so nothing jumps where the layouts meet.
-    The name follows the statement at 40% of its size, never below 18px.
+    The title is one line, sized from the intro column's width (cqi) so it
+    runs the full width of that column on every screen: about 50px on a
+    phone and just over 100px on the widest layout.
+    At 13.6cqi it fills 99% of the column.
   */
-  --size-statement: clamp(1.75rem, 8.5cqi, 2.25rem);
-  --size-name: max(1.125rem, calc(var(--size-statement) * 0.4));
+  --size-statement: clamp(1.75rem, 13.6cqi, 6.5rem);
   --size-text: 1rem;
   --size-meta: 0.875rem;
-}
-
-/* Two columns: the statement keeps growing with its column, up to 60px. */
-@media (min-width: 64rem) {
-  :root {
-    --size-statement: clamp(1.75rem, 8.5cqi, 3.75rem);
-  }
 }
 
 html {
@@ -49,21 +42,23 @@ body {
 h1 {
   font-family: var(--font-display);
   font-size: var(--size-statement);
-  font-weight: 500;
-  line-height: 1.1;
-  letter-spacing: -0.015em;
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  /*
+    Newsreader redraws itself by size, and its letters get wider as it
+    grows. Pinning the display cut keeps the title's width in step with
+    its size, so one cqi value fits every screen.
+  */
+  font-variation-settings: "opsz" 72;
+  white-space: nowrap;
 }
 
-/* The name shares the statement's typeface, at well under half its size. */
-.identity {
-  font-family: var(--font-display);
-  font-size: var(--size-name);
-  font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-}
-
-/* Company names carry weight, not size: same size as the lines beneath them. */
+/*
+  Names carry weight, not size: my name and the company names share one
+  style, at the same size as the lines beneath them.
+*/
+.identity,
 h2 {
   font-size: var(--size-text);
   font-weight: 600;
