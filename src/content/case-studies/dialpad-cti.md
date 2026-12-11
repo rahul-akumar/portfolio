@@ -42,8 +42,6 @@ So reps weren't avoiding a feature, they were avoiding a second app to learn.
 
 ![Salesforce account page with the old Dialpad panel open in the corner, showing Powerdialer mode and recent calls](/case-studies/dialpad-cti/cti-before.png "Before. A panel unlike the Dialpad app, with logging left to Salesforce.")
 
-![Screens of every flow in the old panel, grouped into dialing, pop-out, messaging, search and settings](/case-studies/dialpad-cti/audit-1.png "The audit. Every flow in the old panel, mapped screen by screen.")
-
 ## Approach
 
 Rather than redesign the panel on its own terms, I made it the Dialpad app, scaled down: the same navigation, names and call controls. Reps would have nothing new to learn.
@@ -64,13 +62,11 @@ Home, calls, messages and contact centers sit where they are in the Dialpad app,
 
 Case, subject and notes sit right under the call controls, so reps log as they talk. Mute, hold, transfer and record got bigger targets, so they're quick to hit and hard to miss. The Salesforce record is one tap away, and transcripts, Playbooks and live coaching bring Dialpad's AI into the CRM.
 
-![An active call in the panel, with fields to pick a Salesforce case and subject and write notes, and tabs for transcript and playbook](/case-studies/dialpad-cti/cti-log-call.png "Logging during a call. The case, subject and notes are filled in before hanging up.")
-
 ### One field to dial
 
 One search field takes a name or a number, and reps choose which line to call from.
 
-![The panel's dial pad, with a single field for a name or number and a choice of caller ID](/case-studies/dialpad-cti/cti-numpad.png "The dial pad. One field for names and numbers.")
+![Two views of the panel side by side: an active call with fields for a Salesforce case, subject and notes, and the dial pad with one field for a name or number](/case-studies/dialpad-cti/cti-log-and-dial.png "Left, logging during a call. Right, the dial pad.")
 
 ## System
 

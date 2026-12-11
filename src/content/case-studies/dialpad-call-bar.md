@@ -32,7 +32,7 @@ On every call, a bar at the bottom of the app holds the controls: mute, hold, tr
 
 Every control looked the same, so the important ones were hard to find. Some had labels and some didn't, and AI's just said "On". Ending the call was an unlabeled red circle next to voicemail drop. Controls sat close together, so reps hit the wrong one, and it wasn't always clear whether a call was on hold or being recorded.
 
-![The old call bar, a row of similar icons with Record, AI and voicemail drop next to a red end call button](/case-studies/dialpad-call-bar/call-bar-before.jpg "Before. Every control alike, and End call an unlabeled red circle.")
+![The old call bar, a row of similar icons with Record, AI and voicemail drop next to a red end call button](/case-studies/dialpad-call-bar/call-bar-before.png "Before. Every control alike, and End call an unlabeled red circle.")
 
 ## Root cause
 
