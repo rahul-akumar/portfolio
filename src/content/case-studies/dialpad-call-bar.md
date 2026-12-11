@@ -93,7 +93,3 @@ Putting frequent actions first made reps faster, and setting End apart cut mista
 - **Speed:** time to transfer or add someone fell by 21%
 - **Errors:** misclicks on key controls fell by 28%
 - **Use:** transfers and added participants rose by 17%, and recording and switching audio devices by 15%
-
-## Beyond design
-
-- Built a Figma plugin that flags accessibility and low-vision issues while you design
