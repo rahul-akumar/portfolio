@@ -1,6 +1,6 @@
 ---
 title: Cut time to transfer a call by 21%
-summary: The call bar holds every control for a live call, but they all looked equally important, so reps hunted for the one they needed and sometimes hit the wrong one. I ordered it by how often and how risky each action is.
+summary: Every control on Dialpad’s call bar looked equally important, so reps hunted for the one they needed and sometimes hit the wrong one. I reordered it by how often each action is used and how risky it is.
 company: Dialpad
 year: 2025
 team: Sole designer, with 1 PM and 1 engineer
@@ -12,7 +12,7 @@ outcomes:
   - value: "+17%"
     label: transfers and added participants, in beta
   - value: "+15%"
-    label: use of record and device switch
+    label: use of recording and switching audio devices
 ---
 
 <!--
@@ -30,25 +30,27 @@ On every call, a bar at the bottom of the app holds the controls: mute, hold, tr
 
 ## Problem
 
-Every control had the same weight, so the important ones were hard to find. Some had labels and some didn't, and one just said "On". Ending the call was an unlabeled red circle next to voicemail drop. Controls sat close together, so reps hit the wrong one, and it wasn't always clear whether a call was on hold or being recorded.
+Every control looked the same, so the important ones were hard to find. Some had labels and some didn't, and AI's just said "On". Ending the call was an unlabeled red circle next to voicemail drop. Controls sat close together, so reps hit the wrong one, and it wasn't always clear whether a call was on hold or being recorded.
 
-![The old call bar, a row of similar icons with Record, AI and voicemail drop next to a red end call button](/case-studies/dialpad-call-bar/call-bar-before.jpg "Before. Every control the same weight, and End call an unlabeled red circle.")
+![The old call bar, a row of similar icons with Record, AI and voicemail drop next to a red end call button](/case-studies/dialpad-call-bar/call-bar-before.jpg "Before. Every control alike, and End call an unlabeled red circle.")
 
 ## Root cause
 
-I listed every control, label, icon and state in the bar, and mapped the flows it serves: taking and making calls, transferring, adding someone, switching devices, recording and hanging up, plus what goes wrong, like a failed transfer or a missing headset. Three things stood out:
+I listed every control, label, icon and state in the bar. Then I mapped what reps do with it, like transferring, adding someone, switching devices and recording, and what goes wrong, like a failed transfer or a missing headset. Three things stood out:
 
-1. **No order.** A control used on every call looked the same as one used once a month.
-2. **Icons without words.** Reps had to recognize each icon, and some, like AI, were ambiguous.
-3. **States you couldn't see.** Hold, recording and muted looked too much like their off states.
+1. **No order.** A control used on every call looked the same as one used rarely.
+2. **Icons without words.** Reps had to recognize each icon, and some were unclear.
+3. **States you couldn't see.** Hold, recording and mute looked too much like their off states.
 
 So the bar didn't need more controls, it needed an order.
 
 ## Approach
 
-I ranked every action by how often it's used and how risky it is. Frequent actions come first and always carry a label. Rare ones move into More. Ending the call stands apart, so it's never hit by mistake.
+I ranked every action by how often it's used and how risky it is. Frequent actions come first and always carry a label. Rare ones move into More. Ending the call stands apart, so it's hard to hit by mistake.
 
 Then I designed every state the bar can be in, so reps always know what's happening on the call.
+
+I tested prototypes with reps at small businesses and large enterprises, timing each task and counting mistakes.
 
 ## Solution
 
@@ -78,7 +80,7 @@ I tested the labels in German, Spanish, French and Japanese, where words run lon
 
 ### Keyboard and contrast
 
-Every control meets WCAG AA contrast, shows a clear focus ring, and follows a logical tab order, with shortcuts for reps who live on the keyboard.
+Every control passes WCAG AA contrast, shows clearly when it's selected from the keyboard, and is reached in a sensible order with Tab. Shortcut hints help reps who live on the keyboard.
 
 ## System
 
@@ -86,11 +88,11 @@ I handed over a table of every state, the rules for what folds into More and whe
 
 ## Impact
 
-Tested with prototypes first, then in beta:
+Putting frequent actions first made reps faster, and setting End apart cut mistakes. Measured in prototype tests, then in beta:
 
 - **Speed:** time to transfer or add someone fell by 21%
 - **Errors:** misclicks on key controls fell by 28%
-- **Use:** transfers and added participants rose by 17%, and record and device switch by 15%
+- **Use:** transfers and added participants rose by 17%, and recording and switching audio devices by 15%
 
 ## Beyond design
 
@@ -98,4 +100,4 @@ Tested with prototypes first, then in beta:
 
 ## Next
 
-Bring the same order to video calls, and presets by role for admins and supervisors.
+Bring the same order to video calls, and set up the bar by role, so supervisors and admins see their own controls first.
