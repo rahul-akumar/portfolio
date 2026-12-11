@@ -33,7 +33,7 @@ export const companies = [
         href: "/case-studies/dialpad-ucaas",
       },
       {
-        title: "Nearly doubled CTI adoption, to 76% of users",
+        title: "Nearly doubled use of Dialpad in Salesforce, to 76% of reps",
         href: "/case-studies/dialpad-cti",
       },
       {

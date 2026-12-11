@@ -1,6 +1,6 @@
 ---
 title: Grew integration adoption by half, to 38% of orgs
-summary: Dialpad’s integrations were buried in settings, so few people used them. I moved them into the places agents already work, the sidebar, the live call and call history.
+summary: Dialpad’s integrations were buried in settings, so few people used them. I moved them into the places reps already work, the sidebar, the live call and call history.
 company: Dialpad
 year: 2025
 team: Sole designer, with 3 PMs and 9 engineers
@@ -28,18 +28,18 @@ outcomes:
 
 Dialpad is a calling, messaging and contact center app used by more than 30,000 businesses.
 
-Its users, mostly sales and support agents, also work in a CRM or helpdesk like Salesforce or Zendesk. Integrations connect the two, so every call is logged to the right customer. Admins turn them on, and agents are meant to use them on every call.
+Its users, mostly sales and support reps, also work in a CRM or helpdesk like Salesforce or Zendesk. Integrations connect the two, so every call is logged to the right customer. Admins turn them on, and reps are meant to use them on every call.
 
 ## Problem
 
-Only 25% of active orgs used integrations. Agents without them switched between Dialpad and Salesforce 100 to 250 times a day and logged calls by hand. Missed logs meant redoing work and left CRM data inconsistent.
+Only 25% of active orgs used integrations. Reps without them switched between Dialpad and Salesforce 100 to 250 times a day and logged calls by hand. Missed logs meant redoing work and left CRM data inconsistent.
 
 ## Root cause
 
 I used AI to sort through 400+ Jira tickets, studied usage and support data, and interviewed 22 users. Three things stood out:
 
 1. **People didn't know integrations existed.** 5 of 6 users had never heard of them. They were buried in a profile panel, far from calls and messages.
-2. **They weren't there when needed.** Agents couldn't log anything to the CRM during a call, and afterwards nothing linked the call to its record.
+2. **They weren't there when needed.** Reps couldn't log anything to the CRM during a call, and afterwards nothing linked the call to its record.
 3. **The product treated them as settings.** So did past fixes: a settings button nobody saw, and a pop-up that interrupted calls and got closed.
 
 So the problem wasn't how integrations looked, but where they lived. If a tool isn't there when you need it, people won't use it.
@@ -58,7 +58,7 @@ That gave three moments, each with a home in the app:
 
 And a banner, so people actually find them.
 
-I chose this over a central integrations hub, because agents don't go looking for tools. Zoom and RingCentral had come to the same answer.
+I chose this over a central integrations hub, because reps don't go looking for tools. Zoom and RingCentral had come to the same answer.
 
 ## Solution
 
@@ -76,7 +76,7 @@ The card for a live call now logs and syncs it to the CRM in one tap. No switchi
 
 ### After a call: conversation history
 
-Each conversation shows the CRM record it was synced to, so agents see the full context without opening another app.
+Each conversation shows the CRM record it was synced to, so reps see the full context without opening another app.
 
 ![Conversation history table with an Integrations column for each call](/case-studies/dialpad-ucaas/conversation-history.png "Conversation history. The Integrations column shows which calls synced to the CRM.")
 

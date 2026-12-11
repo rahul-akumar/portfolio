@@ -1,6 +1,6 @@
 ---
 title: Cut time to transfer a call by 21%
-summary: The call bar holds every control for a live call, but they all looked equally important, so agents hunted for the one they needed and sometimes hit the wrong one. I ordered it by how often and how risky each action is.
+summary: The call bar holds every control for a live call, but they all looked equally important, so reps hunted for the one they needed and sometimes hit the wrong one. I ordered it by how often and how risky each action is.
 company: Dialpad
 year: 2025
 team: Sole designer, with 1 PM and 1 engineer
@@ -26,11 +26,11 @@ outcomes:
 
 Dialpad is a calling, messaging and contact center app used by more than 30,000 businesses.
 
-On every call, a bar at the bottom of the app holds the controls: mute, hold, transfer, record, the keypad and ending the call. Agents use it all day, often while talking to a customer.
+On every call, a bar at the bottom of the app holds the controls: mute, hold, transfer, record, the keypad and ending the call. Reps use it all day, often while talking to a customer.
 
 ## Problem
 
-Every control had the same weight, so the important ones were hard to find. Some had labels and some didn't, and one just said "On". Ending the call was an unlabeled red circle next to voicemail drop. Controls sat close together, so agents hit the wrong one, and it wasn't always clear whether a call was on hold or being recorded.
+Every control had the same weight, so the important ones were hard to find. Some had labels and some didn't, and one just said "On". Ending the call was an unlabeled red circle next to voicemail drop. Controls sat close together, so reps hit the wrong one, and it wasn't always clear whether a call was on hold or being recorded.
 
 ![The old call bar, a row of similar icons with Record, AI and voicemail drop next to a red end call button](/case-studies/dialpad-call-bar/call-bar-before.jpg "Before. Every control the same weight, and End call an unlabeled red circle.")
 
@@ -39,7 +39,7 @@ Every control had the same weight, so the important ones were hard to find. Some
 I listed every control, label, icon and state in the bar, and mapped the flows it serves: taking and making calls, transferring, adding someone, switching devices, recording and hanging up, plus what goes wrong, like a failed transfer or a missing headset. Three things stood out:
 
 1. **No order.** A control used on every call looked the same as one used once a month.
-2. **Icons without words.** Agents had to recognize each icon, and some, like AI, were ambiguous.
+2. **Icons without words.** Reps had to recognize each icon, and some, like AI, were ambiguous.
 3. **States you couldn't see.** Hold, recording and muted looked too much like their off states.
 
 So the bar didn't need more controls, it needed an order.
@@ -48,7 +48,7 @@ So the bar didn't need more controls, it needed an order.
 
 I ranked every action by how often it's used and how risky it is. Frequent actions come first and always carry a label. Rare ones move into More. Ending the call stands apart, so it's never hit by mistake.
 
-Then I designed every state the bar can be in, so agents always know what's happening on the call.
+Then I designed every state the bar can be in, so reps always know what's happening on the call.
 
 ## Solution
 
@@ -62,7 +62,7 @@ Controls are grouped and labeled, in the same order on every call. End call is a
 
 Ringing, on a call, on hold, transferring, recording and muted each look different. The bar shows who's speaking, and actions that can't be undone, like ending the call or removing someone, ask first.
 
-![Four versions of the call bar, showing no one speaking, the agent speaking, the caller speaking and both speaking](/case-studies/dialpad-call-bar/call-bar-mic-wave.png "Who's speaking, shown on the bar.")
+![Four versions of the call bar, showing no one speaking, the rep speaking, the caller speaking and both speaking](/case-studies/dialpad-call-bar/call-bar-mic-wave.png "Who's speaking, shown on the bar.")
 
 ### Fits any window
 
@@ -78,7 +78,7 @@ I tested the labels in German, Spanish, French and Japanese, where words run lon
 
 ### Keyboard and contrast
 
-Every control meets WCAG AA contrast, shows a clear focus ring, and follows a logical tab order, with shortcuts for agents who live on the keyboard.
+Every control meets WCAG AA contrast, shows a clear focus ring, and follows a logical tab order, with shortcuts for reps who live on the keyboard.
 
 ## System
 
