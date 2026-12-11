@@ -15,7 +15,7 @@
   --color-bg: #f5f1e8;
   --tone-text: #15213b;
   --tone-muted: #5c6475;
-  --tone-rule: color-mix(in srgb, var(--tone-text) 22%, transparent); /* the hairline between my name and the links on wide screens */
+  --tone-rule: color-mix(in srgb, var(--tone-text) 22%, transparent); /* the hairline between my name and the links */
   --color-accent: #c03d18;
 
   color-scheme: light;
@@ -25,11 +25,8 @@ html {
   background: var(--color-bg);
 }
 
-.intro::before {
-  background: var(--tone-rule);
-}
-
-.case-footer-links::after {
+.intro-rule,
+.site-line-rule {
   background: var(--tone-rule);
 }
 
@@ -88,3 +85,4 @@ button:focus-visible {
     background: var(--color-bg);
   }
 }
+

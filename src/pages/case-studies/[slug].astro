@@ -1,4 +1,5 @@
 ---
+import SpeculationRules from "../../components/SpeculationRules.astro";
 // One page per file in src/content/case-studies (see src/content.config.ts).
 // Layout in case-study.css, type in type.css, colour in color.css.
 import { Font } from "astro:assets";
@@ -7,6 +8,7 @@ import "../../styles/layout.css";
 import "../../styles/type.css";
 import "../../styles/color.css";
 import "../../styles/case-study.css";
+import "../../styles/transitions.css";
 import { companies, contactLinks } from "../../data/site";
 
 export async function getStaticPaths() {
@@ -45,6 +47,7 @@ const { Content } = await render(entry);
     <title>{title} - Rahul Kumar</title>
     <meta name="description" content={summary} />
     <meta name="theme-color" content="#f5f1e8" />
+    <SpeculationRules />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     <Font cssVariable="--font-newsreader" preload />
@@ -52,8 +55,18 @@ const { Content } = await render(entry);
   </head>
   <body>
     <article class="case-study">
-      <nav class="case-back" aria-label="Back">
-        <a href="/">Rahul Kumar</a>
+      <nav class="site-line case-top" aria-label="Site">
+        <a class="site-line-name" href="/">Rahul Kumar</a>
+        <span class="site-line-rule" aria-hidden="true"></span>
+        <ul>
+          {
+            contactLinks.map((link) => (
+              <li>
+                <a href={link.href}>{link.label}</a>
+              </li>
+            ))
+          }
+        </ul>
       </nav>
 
       <header class="case-header">
@@ -97,8 +110,9 @@ const { Content } = await render(entry);
             </p>
           )
         }
-        <nav class="case-footer-links" aria-label="Contact">
-          <a class="case-footer-name" href="/">Rahul Kumar</a>
+        <nav class="site-line" aria-label="Contact">
+          <a class="site-line-name" href="/">Rahul Kumar</a>
+          <span class="site-line-rule" aria-hidden="true"></span>
           <ul>
             {
               contactLinks.map((link) => (

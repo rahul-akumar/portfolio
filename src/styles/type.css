@@ -108,8 +108,12 @@ button:focus-visible {
   --size-reading: 1.0625rem;
 }
 
-/* My name, as on the home page: weight, not size. */
-.case-back a {
+/* The site line matches the home page's top line: same size, my name in weight, not size. */
+.site-line {
+  font-size: var(--size-text);
+}
+
+.site-line-name {
   font-weight: 600;
 }
 
@@ -178,17 +182,8 @@ button:focus-visible {
 }
 
 /* The footer's own links read at the body size. */
-/* The footer's last line matches the home page's top line: same size, name in weight. */
 .case-footer {
   font-size: var(--size-reading);
-}
-
-.case-footer-links {
-  font-size: var(--size-text);
-}
-
-.case-footer-name {
-  font-weight: 600;
 }
 
 /* The full-screen view's Close button reads like the page's links. */

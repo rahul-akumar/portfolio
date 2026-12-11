@@ -1,0 +1,110 @@
+/*
+  Page transitions between the home page and a case study, in CSS only
+  (cross-document View Transitions). Browsers without them change page
+  as usual; with reduced motion asked for, there is no animation at all.
+
+  One thing travels: the site line, my name, the hairline and the contact
+  links at the top of every page. On the home page it heads the left
+  column; on a case study it heads the centred column. Each part has its
+  own name, so the name and links slide with their text crisp, and only
+  the hairline changes length. Moved as one piece, the line would be
+  stretched like a picture and its text squashed. Everything else fades.
+
+  Each name may appear only once on a page, or the browser skips the
+  transition, so on a case study only the top line carries them, not the
+  footer's copy of it.
+*/
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+.identity,
+.case-top .site-line-name {
+  view-transition-name: site-name;
+}
+
+.intro-rule,
+.case-top .site-line-rule {
+  view-transition-name: site-rule;
+}
+
+.contact ul,
+.case-top ul {
+  view-transition-name: site-links;
+}
+
+/*
+  Timeline, one thing at a time:
+    0 - 0.25s     the old page fades out, starting the instant you click
+                  (ease-out: it starts dissolving at once and trails off;
+                  an ease-in would hold it, then drop it, a blink)
+    0 - 0.55s     the line travels, ease-in-out: starts slowly, speeds
+                  through the middle, comes to a gentle stop
+    0.45 - 1.15s  the new page comes up into place under the line: it
+                  starts a little lower and a little smaller, rises and
+                  grows to full size (ease-out: it arrives fast and slows
+                  to rest), fading in over the first 0.45s so it is fully
+                  there before it finishes settling. By 0.45s the line has
+                  covered over 98% of its way, so it reads as settled,
+                  and the page overlaps only its last, slowest stretch.
+*/
+:root {
+  --ease-out: cubic-bezier(0.33, 1, 0.68, 1); /* easeOutCubic */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1); /* easeInOutCubic */
+}
+
+::view-transition-group(site-name),
+::view-transition-group(site-rule),
+::view-transition-group(site-links) {
+  animation-duration: 0.55s;
+  animation-timing-function: var(--ease-in-out);
+}
+
+/*
+  The name and links cross-fade between the two pages' copies as they
+  travel. The copies differ a little (the name is plain text on the home
+  page and an underlined link on a case study, in boxes of different
+  heights), so each is drawn at its own size and centred on the same line
+  rather than stretched to the box: the text stays in one place and only
+  the underline fades in.
+*/
+::view-transition-old(site-name),
+::view-transition-new(site-name),
+::view-transition-old(site-links),
+::view-transition-new(site-links) {
+  height: 100%;
+  object-fit: none;
+  object-position: left center;
+}
+
+::view-transition-old(root) {
+  animation: 0.25s var(--ease-out) both page-out;
+}
+
+::view-transition-new(root) {
+  transform-origin: 50% 0;
+  animation:
+    0.45s 0.45s var(--ease-out) both page-fade-in,
+    0.7s 0.45s var(--ease-out) both page-rise;
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes page-rise {
+  from {
+    transform: translateY(1.5rem) scale(0.97);
+  }
+}

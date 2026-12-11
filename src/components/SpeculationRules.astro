@@ -1,0 +1,20 @@
+---
+/*
+  Speculation rules: data for the browser, not a script that runs. When a
+  visitor rests on a link to another page of the site (or presses on it),
+  Chrome loads that page in the background, so the click opens it at once
+  and the page transition starts the moment it happens, with no pause
+  while the page loads. Browsers that do not know the rules ignore them.
+*/
+const rules = {
+  prerender: [
+    {
+      // Site pages only, not files such as the résumé PDF.
+      where: { and: [{ href_matches: "/*" }, { not: { href_matches: "/*.pdf" } }] },
+      eagerness: "moderate",
+    },
+  ],
+};
+---
+
+<script is:inline type="speculationrules" set:html={JSON.stringify(rules)} />

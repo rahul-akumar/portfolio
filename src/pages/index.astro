@@ -1,10 +1,12 @@
 ---
+import SpeculationRules from "../components/SpeculationRules.astro";
 // Layout lives in layout.css, type in type.css, colour in color.css.
 // Fonts are set up in astro.config.mjs.
 import { Font } from "astro:assets";
 import "../styles/layout.css";
 import "../styles/type.css";
 import "../styles/color.css";
+import "../styles/transitions.css";
 import { companies, contactLinks } from "../data/site";
 
 // Whole years since the first design role (June 2014), worked out at build time
@@ -29,6 +31,7 @@ const phrases = (title: string) =>
     <title>Rahul Kumar - Product designer</title>
     <meta name="description" content="Rahul Kumar product designer portfolio." />
     <meta name="theme-color" content="#f5f1e8" />
+    <SpeculationRules />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="canonical" href={Astro.site} />
     <Font cssVariable="--font-newsreader" preload />
@@ -37,6 +40,7 @@ const phrases = (title: string) =>
   <body>
     <header class="intro">
       <p class="identity">Rahul Kumar</p>
+      <span class="intro-rule" aria-hidden="true"></span>
       <nav id="contact" class="contact" aria-label="Contact">
         <ul>
           {
