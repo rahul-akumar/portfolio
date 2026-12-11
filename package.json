@@ -8,6 +8,7 @@
     "preview": "astro preview"
   },
   "dependencies": {
+    "@astrojs/markdown-satteri": "0.4.10",
     "@fontsource-variable/geist": "^5.3.1",
     "@fontsource-variable/newsreader": "^5.3.1",
     "astro": "^7.4.14"

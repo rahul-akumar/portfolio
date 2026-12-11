@@ -29,18 +29,62 @@ html {
   background: var(--tone-rule);
 }
 
-a:active {
+.case-footer-links::after {
+  background: var(--tone-rule);
+}
+
+a:active,
+.figure-close:active {
   color: var(--color-accent);
   text-decoration-color: var(--color-accent);
 }
 
 @media (hover: hover) {
-  a:hover {
+  a:hover,
+  .figure-close:hover {
     color: var(--color-accent);
     text-decoration-color: var(--color-accent);
   }
 }
 
-a:focus-visible {
+a:focus-visible,
+button:focus-visible {
   outline-color: var(--color-accent);
+}
+
+/*
+  The full-screen view sits on the page's own paper, fully opaque, so the
+  image reads as the page's content rather than a pop-up and no text from
+  the page shows through around it. On a phone the dialog itself covers
+  the screen.
+*/
+.figure-dialog {
+  color: var(--tone-text);
+  background: transparent;
+}
+
+/*
+  On the page images sit flat on the paper. In the full-screen view a soft
+  ink shadow lifts the image into its own layer, without a new colour: a
+  tight one for a crisp edge and a wide one for lift.
+*/
+.figure-dialog img {
+  box-shadow:
+    0 1px 2px color-mix(in srgb, var(--tone-text) 8%, transparent),
+    0 12px 32px color-mix(in srgb, var(--tone-text) 14%, transparent);
+}
+
+/* Close sits over the image when the view scrolls, so it carries its own paper. */
+.figure-close {
+  background: var(--color-bg);
+}
+
+.figure-dialog::backdrop {
+  background: var(--color-bg);
+}
+
+@media (max-width: 40rem) {
+  .figure-dialog {
+    background: var(--color-bg);
+  }
 }

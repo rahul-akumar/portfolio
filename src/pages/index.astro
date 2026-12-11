@@ -5,6 +5,7 @@ import { Font } from "astro:assets";
 import "../styles/layout.css";
 import "../styles/type.css";
 import "../styles/color.css";
+import { companies, contactLinks } from "../data/site";
 
 // Whole years since the first design role (June 2014), worked out at build time
 // so the statement never goes stale.
@@ -13,58 +14,6 @@ const today = new Date();
 const anniversary = new Date(today.getFullYear(), careerStart.getMonth(), careerStart.getDate());
 const yearsOfExperience =
   today.getFullYear() - careerStart.getFullYear() - (today < anniversary ? 1 : 0);
-
-// Work grouped by company, newest first, so the list doubles as experience.
-// Every project links to its case study; a row without an href is plain text.
-// Dialpad figures come from each case study's outcomes section.
-const companies = [
-  {
-    name: "Motive",
-    period: "2026 - present",
-    projects: [
-      {
-        title: "Created Compliance Hub, a new product line for the UK",
-        href: "/case-studies/motive-compliance-hub",
-      },
-      {
-        title: "Created Security Hub, a new product line for Mexico",
-        href: "/case-studies/motive-security-hub",
-      },
-      {
-        title: "Designed internationalization for all regions",
-        href: "/case-studies/motive-internationalization",
-      },
-      {
-        title: "Designed Recovery Mode for the US",
-        href: "/case-studies/motive-recovery-mode",
-      },
-    ],
-  },
-  {
-    name: "Dialpad",
-    period: "2023 - 2025",
-    projects: [
-      {
-        title: "Grew integration adoption by half, to 38% of orgs",
-        href: "/case-studies/dialpad-ucaas",
-      },
-      {
-        title: "Nearly doubled CTI adoption, to 76% of users",
-        href: "/case-studies/dialpad-cti",
-      },
-      {
-        title: "Cut time to transfer a call by 21%",
-        href: "/case-studies/dialpad-call-bar",
-      },
-    ],
-  },
-  {
-    // Earlier roles, kept to one line in the same shape as the groups above.
-    name: "Previously",
-    period: "2014 - 2023",
-    projects: [{ title: "Airtel, Verizon, Grant Thornton, GlobalLogic" }],
-  },
-];
 
 // A title is split at its commas so that, when it has to wrap, it breaks
 // after a comma instead of mid-phrase (see .phrase in layout.css).
@@ -90,9 +39,13 @@ const phrases = (title: string) =>
       <p class="identity">Rahul Kumar</p>
       <nav id="contact" class="contact" aria-label="Contact">
         <ul>
-          <li><a href="mailto:rahulakumar93@gmail.com">Mail</a></li>
-          <li><a href="https://www.linkedin.com/in/rahul-akumar">LinkedIn</a></li>
-          <li><a href="/rahul-resume.pdf">Resume</a></li>
+          {
+            contactLinks.map((link) => (
+              <li>
+                <a href={link.href}>{link.label}</a>
+              </li>
+            ))
+          }
         </ul>
       </nav>
       <h1>Product designer</h1>

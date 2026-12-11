@@ -1,0 +1,115 @@
+---
+// One page per file in src/content/case-studies (see src/content.config.ts).
+// Layout in case-study.css, type in type.css, colour in color.css.
+import { Font } from "astro:assets";
+import { getCollection, render } from "astro:content";
+import "../../styles/layout.css";
+import "../../styles/type.css";
+import "../../styles/color.css";
+import "../../styles/case-study.css";
+import { companies, contactLinks } from "../../data/site";
+
+export async function getStaticPaths() {
+  const entries = await getCollection("caseStudies");
+  const bySlug = new Map(entries.map((entry) => [entry.id, entry]));
+
+  // Case studies in the order the home page lists them, skipping any
+  // project whose case study is not written yet.
+  const ordered = companies
+    .flatMap((company) => company.projects)
+    .map((project) => ("href" in project ? project.href.replace("/case-studies/", "") : ""))
+    .flatMap((slug) => bySlug.get(slug) ?? []);
+
+  return entries.map((entry) => {
+    const next = ordered[ordered.indexOf(entry) + 1];
+    return {
+      params: { slug: entry.id },
+      props: {
+        entry,
+        next: next ? { href: `/case-studies/${next.id}`, title: next.data.title } : null,
+      },
+    };
+  });
+}
+
+const { entry, next } = Astro.props;
+const { title, summary, company, year, team, outcomes } = entry.data;
+const { Content } = await render(entry);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} - Rahul Kumar</title>
+    <meta name="description" content={summary} />
+    <meta name="theme-color" content="#f5f1e8" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <Font cssVariable="--font-newsreader" preload />
+    <Font cssVariable="--font-geist" preload />
+  </head>
+  <body>
+    <article class="case-study">
+      <nav class="case-back" aria-label="Back">
+        <a href="/">Rahul Kumar</a>
+      </nav>
+
+      <header class="case-header">
+        <p class="case-meta">
+          <span>
+            <span>{company}</span>
+            <span>{year}</span>
+            <span>{team}</span>
+          </span>
+        </p>
+        <h1>{title}</h1>
+        <p class="case-summary">{summary}</p>
+      </header>
+
+      {
+        outcomes.length > 0 && (
+          <section class="case-outcomes" aria-labelledby="outcomes">
+            <h2 id="outcomes">Outcomes</h2>
+            <dl>
+              {outcomes.map((outcome) => (
+                <div>
+                  <dt>{outcome.value}</dt>
+                  <dd>{outcome.label}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        )
+      }
+
+      <div class="case-body">
+        <Content />
+      </div>
+
+      <footer class="case-footer">
+        {
+          next && (
+            <p class="case-next">
+              <span>Next</span>
+              <a href={next.href}>{next.title}</a>
+            </p>
+          )
+        }
+        <nav class="case-footer-links" aria-label="Contact">
+          <a class="case-footer-name" href="/">Rahul Kumar</a>
+          <ul>
+            {
+              contactLinks.map((link) => (
+                <li>
+                  <a href={link.href}>{link.label}</a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </footer>
+    </article>
+  </body>
+</html>

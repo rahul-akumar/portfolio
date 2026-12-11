@@ -1,0 +1,353 @@
+/*
+  Case-study pages: layout and spacing only.
+  Type lives in type.css, colour in color.css, as on the home page.
+
+  One centred column with two widths on the same axis:
+    text  a reading measure, about 65 characters a line
+    full  wider, for screenshots, so the interface in them is legible
+  Text and captions keep to the text width; figures take the full width.
+  On a phone, where the two are the same, figures run edge to edge.
+*/
+
+body {
+  grid-template-columns: minmax(0, 60rem);
+  grid-template-areas: none; /* the home page's two areas do not apply here */
+  justify-content: center;
+}
+
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+.case-study {
+  --text: 36rem;
+
+  display: grid;
+  grid-template-columns:
+    [full-start] minmax(0, 1fr)
+    [text-start] minmax(0, var(--text))
+    [text-end] minmax(0, 1fr)
+    [full-end];
+  align-content: start;
+  row-gap: 3rem;
+}
+
+.case-study > * {
+  grid-column: text;
+}
+
+/* Header: name link, then meta, title and summary as one block. */
+.case-header {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.case-header h1 {
+  margin-bottom: 0.25rem;
+}
+
+/*
+  Meta line: company, year and team, separated by dots. Each item brings
+  its own dot; the list is pulled left by one dot's width and the line
+  clips it, so whichever item starts a line, on any screen, has none.
+*/
+.case-meta {
+  overflow: hidden;
+}
+
+.case-meta > span {
+  --dot: 1.25em;
+
+  display: flex;
+  flex-wrap: wrap;
+  margin-left: calc(-1 * var(--dot));
+}
+
+.case-meta > span > span::before {
+  content: "·";
+  display: inline-block;
+  width: var(--dot);
+  text-align: center;
+}
+
+/*
+  Outcomes: a compact grid. On a phone the first, headline figure takes a
+  row of its own and the rest sit two across; from a tablet up, three across.
+*/
+.case-outcomes {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.case-outcomes dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 1.25rem;
+}
+
+.case-outcomes dl > div:first-child {
+  grid-column: 1 / -1;
+}
+
+.case-outcomes dt {
+  white-space: nowrap;
+}
+
+@media (min-width: 36rem) {
+  .case-outcomes dl {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .case-outcomes dl > div:first-child {
+    grid-column: auto;
+  }
+}
+
+.case-outcomes dd {
+  margin-top: 0.25rem;
+}
+
+/* Body: shares the page's tracks, so figures can leave the text width. */
+.case-body {
+  grid-column: full;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-content: start;
+  row-gap: 1.125rem;
+}
+
+.case-body > * {
+  grid-column: text;
+}
+
+/* Prose: a large step before each section, a smaller one before each part. */
+.case-body h2 {
+  margin-top: 2.5rem;
+}
+
+/* The first section already has the page's own gap above it. */
+.case-body > h2:first-child {
+  margin-top: 0;
+}
+
+.case-body h3 {
+  margin-top: 1.25rem;
+}
+
+/* A heading leads straight into its text. */
+.case-body :is(h2, h3) + * {
+  margin-top: -0.375rem;
+}
+
+.case-body ul,
+.case-body ol {
+  display: grid;
+  gap: 0.5rem;
+  padding-left: 1.25rem;
+}
+
+.case-body > figure {
+  grid-column: full;
+  margin-block: 1.25rem;
+}
+
+/*
+  One corner for every image, on the page and full screen. 1rem is just
+  larger than the rounded window corners some screenshots were taken with,
+  so those disappear under it and every image ends up with the same edge.
+*/
+.case-body img,
+.figure-open {
+  border-radius: 1rem;
+}
+
+.case-body img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Captions keep to the text width, centred under the figure. */
+.case-body figcaption {
+  max-width: var(--text);
+  margin: 0.75rem auto 0;
+}
+
+@media (max-width: 40rem) {
+  .case-body > figure {
+    margin-inline: calc(-1 * var(--page-padding));
+  }
+
+  .case-body figcaption {
+    padding-inline: var(--page-padding);
+  }
+}
+
+/*
+  Full-screen view. Each figure's image is a button that opens a dialog
+  (see src/lib/figures.mjs); the page underneath stops scrolling while it
+  is open.
+
+  The point is detail, so the image is shown at its own size, never wider
+  than the screen, and the view scrolls when it is taller than the screen.
+  Fitting it to the screen instead would leave a screenshot no bigger than
+  it is on the page. Where the image is narrower than the screen, a click
+  beside it closes the view.
+
+  On a phone even that is too small to read, so the dialog fills the
+  screen and shows the image at the page's full figure width, to move
+  around in by swiping.
+*/
+.figure-open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+html:has(.figure-dialog[open]) {
+  overflow: hidden;
+}
+
+.figure-dialog {
+  max-width: calc(100vw - 2rem);
+  max-height: 100dvh;
+  padding: 3.5rem 0 2rem;
+  border: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.figure-dialog[open] {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+}
+
+.case-body .figure-dialog img {
+  width: auto;
+  max-width: 100%;
+}
+
+.figure-dialog p {
+  max-width: var(--text);
+  text-align: center;
+}
+
+.figure-close {
+  position: fixed;
+  top: 0.5rem;
+  right: 1rem;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+@media (max-width: 40rem) {
+  .figure-dialog {
+    width: 100vw;
+    max-width: none;
+    height: 100dvh;
+    margin: 0;
+    padding-bottom: var(--page-padding);
+  }
+
+  /* Start-aligned: centring an image wider than the screen would push its left edge out of reach. */
+  .figure-dialog[open] {
+    display: block;
+    justify-items: start;
+  }
+
+  .case-body .figure-dialog img {
+    width: 60rem;
+    max-width: none;
+  }
+
+  /* The caption stays in view while the image is moved sideways. */
+  .figure-dialog p {
+    position: sticky;
+    left: 0;
+    width: 100vw;
+    max-width: none;
+    margin-top: 0.75rem;
+    padding-inline: var(--page-padding);
+    text-align: left;
+  }
+}
+
+/*
+  Footer: the next case study, then the home page's top line repeated as
+  a sign-off: my name, a hairline filling the space, the contact links.
+  As on the home page, the hairline shows only where there is room for it,
+  and on the narrowest screens the links drop to their own line.
+*/
+.case-footer {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+.case-next {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.case-footer-links {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1.25rem;
+}
+
+.case-footer-links ul {
+  display: flex;
+  gap: 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 40rem) {
+  .case-footer-links::after {
+    content: "";
+    flex: 1;
+    order: 1;
+    height: 1px;
+  }
+
+  .case-footer-links ul {
+    order: 2;
+  }
+}
+
+@media (max-width: 22.4rem) {
+  .case-footer-links {
+    flex-direction: column;
+    align-items: start;
+  }
+}
+
+/* Links stay 44px tall for touch, as on the home page. */
+.case-back a,
+.case-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .case-back a,
+  .case-footer a {
+    min-height: 0;
+    padding-block: var(--row-pad);
+  }
+
+  .case-footer-links ul {
+    column-gap: 1.5rem;
+  }
+}

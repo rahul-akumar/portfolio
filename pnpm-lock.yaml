@@ -8,6 +8,9 @@ importers:
 
   .:
     dependencies:
+      '@astrojs/markdown-satteri':
+        specifier: 0.4.10
+        version: 0.4.10
       '@fontsource-variable/geist':
         specifier: ^5.3.1
         version: 5.3.1

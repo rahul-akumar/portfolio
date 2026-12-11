@@ -39,7 +39,8 @@ body {
   color: var(--tone-text);
 }
 
-h1 {
+/* The home page title. Case-study titles are set in case-study.css. */
+.intro h1 {
   font-family: var(--font-display);
   font-size: var(--size-statement);
   font-weight: 400;
@@ -81,8 +82,122 @@ a {
   text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);
 }
 
-a:focus-visible {
+a:focus-visible,
+button:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 3px;
   border-radius: 2px;
+}
+
+/*
+  Case-study pages. Same two faces in the same roles as the home page:
+  the serif makes statements, the sans explains.
+
+    title     the outcome, large serif
+    heading   section names, smaller serif
+    figure    outcome numbers, serif, between heading and title
+    part      solution parts, sans semibold at reading size, like company names
+    reading   summary and body, a step up from the home page for long text
+    meta      company, year and team, outcome labels, captions: smaller and muted
+*/
+
+:root {
+  --size-title: clamp(2.25rem, 1.5rem + 3vw, 3.5rem);
+  --size-heading: 1.625rem;
+  --size-figure: 2rem;
+  --size-reading: 1.0625rem;
+}
+
+/* My name, as on the home page: weight, not size. */
+.case-back a {
+  font-weight: 600;
+}
+
+.case-header h1 {
+  font-family: var(--font-display);
+  font-size: var(--size-title);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.case-study h2 {
+  font-family: var(--font-display);
+  font-size: var(--size-heading);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.case-body h3 {
+  font-size: var(--size-reading);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.case-summary,
+.case-body {
+  font-size: var(--size-reading);
+  line-height: 1.6;
+}
+
+/* No lone last words in running text. */
+.case-summary,
+.case-body p,
+.case-body li {
+  text-wrap: pretty;
+}
+
+.case-body strong {
+  font-weight: 600;
+}
+
+.case-meta,
+.case-outcomes dd,
+.case-body figcaption,
+.figure-dialog p,
+.case-next span {
+  font-size: var(--size-meta);
+  line-height: 1.45;
+  color: var(--tone-muted);
+}
+
+.case-body ::marker {
+  color: var(--tone-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.case-outcomes dt {
+  font-family: var(--font-display);
+  font-size: var(--size-figure);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* The footer's own links read at the body size. */
+/* The footer's last line matches the home page's top line: same size, name in weight. */
+.case-footer {
+  font-size: var(--size-reading);
+}
+
+.case-footer-links {
+  font-size: var(--size-text);
+}
+
+.case-footer-name {
+  font-weight: 600;
+}
+
+/* The full-screen view's Close button reads like the page's links. */
+.figure-close {
+  font: inherit;
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);
 }

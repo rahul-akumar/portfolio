@@ -1,4 +1,6 @@
 import { defineConfig, fontProviders } from "astro/config";
+import { satteri } from "@astrojs/markdown-satteri";
+import { figures } from "./src/lib/figures.mjs";
 
 // Font files come from packages installed in node_modules and are copied into
 // the built site, so they are served from this domain with no third-party
@@ -9,6 +11,8 @@ export default defineConfig({
   site: "https://rahul-akumar.vercel.app",
   // The dev toolbar is off so local previews show the page with nothing over it.
   devToolbar: { enabled: false },
+  // Images in case studies become captioned figures (see the plugin).
+  markdown: { processor: satteri({ hastPlugins: [figures] }) },
   fonts: [
     {
       // The statement.
