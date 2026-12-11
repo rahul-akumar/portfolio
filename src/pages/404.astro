@@ -1,0 +1,52 @@
+---
+import VercelAnalytics from "../components/VercelAnalytics.astro";
+// The page for any address that has nothing on it. Vercel serves the
+// built 404.html for those, with a 404 status.
+//
+// It is the home page's intro on its own: the same site line, a title in
+// the same serif at the same size, with the same vermillion dot, and a
+// line under it that leads back. Layout in layout.css (.lost), type in
+// type.css, colour in color.css.
+import { Font } from "astro:assets";
+import "../styles/layout.css";
+import "../styles/type.css";
+import "../styles/color.css";
+import "../styles/transitions.css";
+import { contactLinks } from "../data/site";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Page not found · Rahul Kumar</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#f5f1e8" />
+    <VercelAnalytics />
+    <link rel="icon" href="/favicon.png" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <Font cssVariable="--font-newsreader" preload />
+    <Font cssVariable="--font-geist" preload />
+  </head>
+  <body class="lost">
+    <main class="intro">
+      <a class="identity" href="/">Rahul Kumar</a>
+      <span class="intro-rule" aria-hidden="true"></span>
+      <nav class="contact" aria-label="Contact">
+        <ul>
+          {
+            contactLinks.map((link) => (
+              <li>
+                <a href={link.href}>{link.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      <h1>Noth<span class="tittle">i</span>ng here</h1>
+      <p class="supporting">This page doesn’t exist. <a href="/">See the work</a></p>
+    </main>
+  </body>
+</html>

@@ -56,6 +56,17 @@ body {
 }
 
 /*
+  The not-found page's title, "Nothing here", is shorter than "Product
+  designer", so at the same size it would fill only three quarters of its
+  column. Scaled up, it runs the full width like the home page's title:
+  17.6cqi fills 99%. The cap is higher too, since the column there is
+  never wider than 40rem.
+*/
+.lost .intro h1 {
+  font-size: clamp(1.75rem, 17.6cqi, 8rem);
+}
+
+/*
   Names carry weight, not size: my name and the company names share one
   style, at the same size as the lines beneath them.
 */

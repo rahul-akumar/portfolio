@@ -289,3 +289,25 @@ ul {
     margin-top: 0;
   }
 }
+
+/*
+  The not-found page (404.astro): the intro alone, in the single centred
+  column that small screens use, at every width. With no work list beside
+  it there is nothing for the wide layout's two columns to hold.
+*/
+@media (min-width: 64rem) {
+  body.lost {
+    grid-template-columns: minmax(0, 40rem);
+    grid-template-areas: none;
+    justify-content: center;
+  }
+
+  .lost .intro {
+    grid-area: auto;
+    grid-template-rows: none;
+  }
+
+  .lost .supporting {
+    margin-bottom: 0;
+  }
+}
