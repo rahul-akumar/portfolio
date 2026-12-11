@@ -11,16 +11,16 @@ export const companies = [
     period: "2026 - present",
     projects: [
       {
-        title: "Created Compliance Hub, a new product line for the UK",
-        href: "/case-studies/motive-compliance-hub",
-      },
-      {
         title: "Created Security Hub, a new product line for Mexico",
         href: "/case-studies/motive-security-hub",
       },
       {
         title: "Created Privacy Mode for all drivers",
         href: "/case-studies/motive-privacy-mode",
+      },
+      {
+        title: "Created Compliance Hub, a new product line for UK",
+        href: "/case-studies/motive-compliance-hub",
       },
     ],
   },
