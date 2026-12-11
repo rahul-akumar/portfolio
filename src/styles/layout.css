@@ -213,6 +213,24 @@ ul {
   padding-block: var(--row-pad); /* keeps wrapped two-line rows apart from their neighbours */
 }
 
+/*
+  A project whose case study is not written yet: its title, then "Soon"
+  on its own line, tight beneath it so the two read as one item.
+  Neither is a link, so neither needs the row's tap height.
+*/
+.projects .soon-row {
+  flex-direction: column;
+}
+
+.projects .soon-row > span {
+  min-height: 0;
+  padding-bottom: 0;
+}
+
+.projects .soon-row > .soon {
+  padding-block: 0 var(--row-pad);
+}
+
 /* With a mouse or trackpad the rows can sit closer together. */
 @media (hover: hover) and (pointer: fine) {
   body {

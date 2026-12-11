@@ -3,6 +3,7 @@ import SpeculationRules from "../components/SpeculationRules.astro";
 // Layout lives in layout.css, type in type.css, colour in color.css.
 // Fonts are set up in astro.config.mjs.
 import { Font } from "astro:assets";
+import { getCollection } from "astro:content";
 import "../styles/layout.css";
 import "../styles/type.css";
 import "../styles/color.css";
@@ -16,6 +17,11 @@ const today = new Date();
 const anniversary = new Date(today.getFullYear(), careerStart.getMonth(), careerStart.getDate());
 const yearsOfExperience =
   today.getFullYear() - careerStart.getFullYear() - (today < anniversary ? 1 : 0);
+
+// A project links to its case study only once that case study is written;
+// until then its row is plain text marked "Soon". Adding the file to
+// src/content/case-studies turns the row into a link, nothing else to change.
+const written = new Set((await getCollection("caseStudies")).map((entry) => `/case-studies/${entry.id}`));
 
 // A title is split at its commas so that, when it has to wrap, it breaks
 // after a comma instead of mid-phrase (see .phrase in layout.css).
@@ -68,8 +74,8 @@ const phrases = (title: string) =>
             </div>
             <ul class="projects">
               {company.projects.map((project) => (
-                <li>
-                  {project.href ? (
+                <li class={project.href && !written.has(project.href) ? "soon-row" : undefined}>
+                  {project.href && written.has(project.href) ? (
                     <a href={project.href}>
                       {phrases(project.title).map((phrase) => (
                         <>
@@ -78,13 +84,16 @@ const phrases = (title: string) =>
                       ))}
                     </a>
                   ) : (
-                    <span>
-                      {phrases(project.title).map((phrase) => (
-                        <>
-                          <span class="phrase">{phrase}</span>{" "}
-                        </>
-                      ))}
-                    </span>
+                    <>
+                      <span>
+                        {phrases(project.title).map((phrase) => (
+                          <>
+                            <span class="phrase">{phrase}</span>{" "}
+                          </>
+                        ))}
+                      </span>
+                      {project.href && <span class="soon">Soon</span>}
+                    </>
                   )}
                 </li>
               ))}

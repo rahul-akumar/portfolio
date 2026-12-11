@@ -1,7 +1,8 @@
 // Shared by the home page and the case-study pages.
 
 // Work grouped by company, newest first, so the list doubles as experience.
-// Every project links to its case study; a row without an href is plain text.
+// A project with an href links to its case study once that case study is
+// written, and reads "Soon" until then. A row without an href is plain text.
 // Dialpad figures come from each case study's outcomes section.
 // Case-study pages follow this order for their "Next" link.
 export const companies = [
@@ -18,12 +19,8 @@ export const companies = [
         href: "/case-studies/motive-security-hub",
       },
       {
-        title: "Designed internationalization for all regions",
-        href: "/case-studies/motive-internationalization",
-      },
-      {
-        title: "Designed Recovery Mode for the US",
-        href: "/case-studies/motive-recovery-mode",
+        title: "Created Privacy Mode for all drivers",
+        href: "/case-studies/motive-privacy-mode",
       },
     ],
   },
