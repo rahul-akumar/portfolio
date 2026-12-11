@@ -44,11 +44,13 @@ const { Content } = await render(entry);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title} - Rahul Kumar</title>
+    <title>{`${title} · Rahul Kumar`}</title>
     <meta name="description" content={summary} />
     <meta name="theme-color" content="#f5f1e8" />
     <SpeculationRules />
-    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="icon" href="/favicon.png" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     <Font cssVariable="--font-newsreader" preload />
     <Font cssVariable="--font-geist" preload />
