@@ -17,7 +17,7 @@ outcomes:
   Order: each section answers the question the one before it raises.
   Context: what is this? -> Problem: what was wrong? -> Root cause: why?
   -> Approach: what was the idea? -> Solution: what did you make?
-  -> System: will it last? -> Impact: did it work? -> Next.
+  -> System: will it last? -> Impact: did it work?
 -->
 
 ## Context
@@ -85,7 +85,3 @@ Matching the app got reps to use it, and logging during the call made them faste
 - **Adoption:** from 40% to 76% of reps
 - **Speed:** average call handling time fell by 22%
 - **Testing:** task success in usability tests rose by 31%
-
-## Next
-
-Bring more of Dialpad's AI into the panel, like follow-ups written for you and a live read on how the call is going.

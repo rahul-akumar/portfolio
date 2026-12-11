@@ -328,29 +328,20 @@ html:has(.figure-dialog[open]) {
   }
 }
 
-/* Footer: the next case study, then the site line again as a sign-off. */
+/* Footer: the site line again, as a sign-off. */
 .case-footer {
-  display: grid;
-  gap: 1.5rem;
   margin-top: 3rem;
 }
 
-.case-next {
-  display: grid;
-  gap: 0.25rem;
-}
-
 /* Links stay 44px tall for touch, as on the home page. */
-.site-line a,
-.case-next a {
+.site-line a {
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .site-line a,
-  .case-next a {
+  .site-line a {
     min-height: 0;
     padding-block: var(--row-pad);
   }

@@ -21,7 +21,7 @@ outcomes:
   Order: each section answers the question the one before it raises.
   Context: what is this? -> Problem: what was wrong? -> Root cause: why?
   -> Approach: what was the idea? -> Solution: what did you make?
-  -> System: will it last? -> Impact: did it work? -> Next.
+  -> System: will it last? -> Impact: did it work?
 -->
 
 ## Context
@@ -108,7 +108,3 @@ The banner got integrations turned on. The sidebar, call pill and history kept t
 - Covered for one of the three PMs during his three-week parental leave, and pushed back my two-week vacation, to ship on time for our largest enterprise customer
 - Coded the interaction animations with engineering when they were short on time
 - Made the product screens used in marketing videos and promos
-
-## Next
-
-Use AI to suggest the right integration for each person, based on their role and how they work.

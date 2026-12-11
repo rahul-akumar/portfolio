@@ -9,32 +9,14 @@ import "../../styles/type.css";
 import "../../styles/color.css";
 import "../../styles/case-study.css";
 import "../../styles/transitions.css";
-import { companies, contactLinks } from "../../data/site";
+import { contactLinks } from "../../data/site";
 
 export async function getStaticPaths() {
   const entries = await getCollection("caseStudies");
-  const bySlug = new Map(entries.map((entry) => [entry.id, entry]));
-
-  // Case studies in the order the home page lists them, skipping any
-  // project whose case study is not written yet.
-  const ordered = companies
-    .flatMap((company) => company.projects)
-    .map((project) => ("href" in project ? project.href.replace("/case-studies/", "") : ""))
-    .flatMap((slug) => bySlug.get(slug) ?? []);
-
-  return entries.map((entry) => {
-    const next = ordered[ordered.indexOf(entry) + 1];
-    return {
-      params: { slug: entry.id },
-      props: {
-        entry,
-        next: next ? { href: `/case-studies/${next.id}`, title: next.data.title } : null,
-      },
-    };
-  });
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
 }
 
-const { entry, next } = Astro.props;
+const { entry } = Astro.props;
 const { title, summary, company, year, team, outcomes } = entry.data;
 const { Content } = await render(entry);
 ---
@@ -104,14 +86,6 @@ const { Content } = await render(entry);
       </div>
 
       <footer class="case-footer">
-        {
-          next && (
-            <p class="case-next">
-              <span>Next</span>
-              <a href={next.href}>{next.title}</a>
-            </p>
-          )
-        }
         <nav class="site-line" aria-label="Contact">
           <a class="site-line-name" href="/">Rahul Kumar</a>
           <span class="site-line-rule" aria-hidden="true"></span>

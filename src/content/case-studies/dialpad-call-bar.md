@@ -19,7 +19,7 @@ outcomes:
   Order: each section answers the question the one before it raises.
   Context: what is this? -> Problem: what was wrong? -> Root cause: why?
   -> Approach: what was the idea? -> Solution: what did you make?
-  -> System: will it last? -> Impact: did it work? -> Next.
+  -> System: will it last? -> Impact: did it work?
 -->
 
 ## Context
@@ -97,7 +97,3 @@ Putting frequent actions first made reps faster, and setting End apart cut mista
 ## Beyond design
 
 - Built a Figma plugin that flags accessibility and low-vision issues while you design
-
-## Next
-
-Bring the same order to video calls, and set up the bar by role, so supervisors and admins see their own controls first.

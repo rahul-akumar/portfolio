@@ -161,8 +161,7 @@ button:focus-visible {
 .case-meta,
 .case-outcomes dd,
 .case-body figcaption,
-.figure-dialog p,
-.case-next span {
+.figure-dialog p {
   font-size: var(--size-meta);
   line-height: 1.45;
   color: var(--tone-muted);

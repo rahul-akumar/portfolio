@@ -4,7 +4,6 @@
 // A project with an href links to its case study once that case study is
 // written, and reads "Soon" until then. A row without an href is plain text.
 // Dialpad figures come from each case study's outcomes section.
-// Case-study pages follow this order for their "Next" link.
 export const companies = [
   {
     name: "Motive",
