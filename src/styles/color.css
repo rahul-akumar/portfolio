@@ -6,6 +6,9 @@
   colour at all. Hover applies only where there is a real pointer: on a
   touch screen a tapped link would otherwise stay coloured afterwards. Accent on the background is 4.8:1 (passes WCAG AA for text).
 
+  One exception, on purpose: the dot of the i in "designer" on the home
+  page is vermillion at rest, a signature rather than a signal.
+
   Text is an ink navy: blue-black ink on cream paper. The muted tone is a
   grey-blue from the same family so the years belong to the text.
   Contrast on the background: text 14.2:1, muted 5.3:1 (both pass WCAG AA).
@@ -86,3 +89,20 @@ button:focus-visible {
   }
 }
 
+/*
+  The dot of the i in "designer". The letter stays one real glyph, the
+  font's own dot included: its colour is a background cut to the shape
+  of the text, vermillion above a hard stop and ink below. The stop falls
+  in the gap between the dot and the stem, which measures 0.144 to 0.176em
+  below the top of the letter's box at every size the title takes, so
+  0.16em clears both. The dot rises a hair above that box, so padding
+  (which does not change the line's height) extends the painted area to
+  keep it whole; the stop counts that padding too.
+*/
+.tittle {
+  padding-block: 0.1em;
+  background: linear-gradient(var(--color-accent) calc(0.1em + 0.16em), var(--tone-text) 0);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
