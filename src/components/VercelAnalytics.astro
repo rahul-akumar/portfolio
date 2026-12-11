@@ -1,0 +1,30 @@
+---
+/*
+  Vercel Web Analytics, with Vercel's plain-page snippet: a queue for page
+  views, then the tracker Vercel serves on the site's own domain at
+  /_vercel/insights/script.js (it exists only on Vercel, so local previews
+  get a harmless 404).
+
+  The tracker loads only once the page is really shown. Speculation rules
+  (SpeculationRules.astro) prerender a page in the background when its
+  link is hovered; counting it then would record visits that never happen.
+*/
+---
+
+<script is:inline>
+  window.va =
+    window.va ||
+    function () {
+      (window.vaq = window.vaq || []).push(arguments);
+    };
+  (function load() {
+    if (document.prerendering) {
+      document.addEventListener("prerenderingchange", load, { once: true });
+      return;
+    }
+    var tracker = document.createElement("script");
+    tracker.defer = true;
+    tracker.src = "/_vercel/insights/script.js";
+    document.head.appendChild(tracker);
+  })();
+</script>

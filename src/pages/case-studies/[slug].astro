@@ -1,4 +1,5 @@
 ---
+import VercelAnalytics from "../../components/VercelAnalytics.astro";
 import SpeculationRules from "../../components/SpeculationRules.astro";
 // One page per file in src/content/case-studies (see src/content.config.ts).
 // Layout in case-study.css, type in type.css, colour in color.css.
@@ -30,6 +31,7 @@ const { Content } = await render(entry);
     <meta name="description" content={summary} />
     <meta name="theme-color" content="#f5f1e8" />
     <SpeculationRules />
+    <VercelAnalytics />
     <link rel="icon" href="/favicon.png" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
