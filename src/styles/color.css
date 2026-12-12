@@ -12,16 +12,41 @@
   Text is an ink navy: blue-black ink on cream paper. The muted tone is a
   grey-blue from the same family so the years belong to the text.
   Contrast on the background: text 14.2:1, muted 5.3:1 (both pass WCAG AA).
+
+  Dark follows the visitor's system setting; there is no switch. It is the
+  same pair with the roles reversed: the cream becomes the text, unchanged,
+  and the ink becomes the page, taken a few steps darker so it reads as
+  night rather than as a blue theme. The muted tone and the accent are
+  lifted to keep their contrast: on the dark page text is 16.1:1, muted
+  5.6:1 and accent 5.0:1 (all pass WCAG AA). The light accent would be
+  3.4:1 there, too low for a hovered link.
 */
 
 :root {
   --color-bg: #f5f1e8;
   --tone-text: #15213b;
   --tone-muted: #5c6475;
-  --tone-rule: color-mix(in srgb, var(--tone-text) 22%, transparent); /* the hairline between my name and the links */
+  --tone-rule: color-mix(in srgb, var(--tone-text) 22%, transparent); /* the hairline between my name and the links; it follows the text tone into dark */
   --color-accent: #c03d18;
+  /* Lifts the image in the full-screen view (see .figure-dialog img below). */
+  --figure-shadow:
+    0 1px 2px color-mix(in srgb, var(--tone-text) 8%, transparent),
+    0 12px 32px color-mix(in srgb, var(--tone-text) 14%, transparent);
 
-  color-scheme: light;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #0f1624;
+    --tone-text: #f5f1e8;
+    --tone-muted: #8690a6;
+    --color-accent: #e8552c;
+    /* A shadow made from the text tone would glow here, so this one is black. */
+    --figure-shadow:
+      0 1px 2px rgb(0 0 0 / 0.4),
+      0 12px 32px rgb(0 0 0 / 0.5);
+  }
 }
 
 html {
@@ -65,13 +90,12 @@ button:focus-visible {
 
 /*
   On the page images sit flat on the paper. In the full-screen view a soft
-  ink shadow lifts the image into its own layer, without a new colour: a
-  tight one for a crisp edge and a wide one for lift.
+  shadow lifts the image into its own layer: a tight one for a crisp edge
+  and a wide one for lift. In light it is made from the ink, so it adds no
+  new colour; in dark it is black (see --figure-shadow above).
 */
 .figure-dialog img {
-  box-shadow:
-    0 1px 2px color-mix(in srgb, var(--tone-text) 8%, transparent),
-    0 12px 32px color-mix(in srgb, var(--tone-text) 14%, transparent);
+  box-shadow: var(--figure-shadow);
 }
 
 /* Close sits over the image when the view scrolls, so it carries its own paper. */

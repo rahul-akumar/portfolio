@@ -1,5 +1,6 @@
 ---
 import VercelAnalytics from "../../components/VercelAnalytics.astro";
+import ThemeColor from "../../components/ThemeColor.astro";
 import SpeculationRules from "../../components/SpeculationRules.astro";
 // One page per file in src/content/case-studies (see src/content.config.ts).
 // Layout in case-study.css, type in type.css, colour in color.css.
@@ -29,7 +30,7 @@ const { Content } = await render(entry);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{`${title} · Rahul Kumar`}</title>
     <meta name="description" content={summary} />
-    <meta name="theme-color" content="#f5f1e8" />
+    <ThemeColor />
     <SpeculationRules />
     <VercelAnalytics />
     <link rel="icon" href="/favicon.png" sizes="32x32" />

@@ -1,5 +1,6 @@
 ---
 import VercelAnalytics from "../components/VercelAnalytics.astro";
+import ThemeColor from "../components/ThemeColor.astro";
 import SpeculationRules from "../components/SpeculationRules.astro";
 // Layout lives in layout.css, type in type.css, colour in color.css.
 // Fonts are set up in astro.config.mjs.
@@ -37,7 +38,7 @@ const phrases = (title: string) =>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Rahul Kumar · Product designer</title>
     <meta name="description" content="Rahul Kumar product designer portfolio." />
-    <meta name="theme-color" content="#f5f1e8" />
+    <ThemeColor />
     <SpeculationRules />
     <VercelAnalytics />
     <link rel="icon" href="/favicon.png" sizes="32x32" />
