@@ -1,0 +1,153 @@
+---
+/*
+  The dot of the i is the switch between light and dark. Pressed, it
+  sets into the stem of the i, the sky turns through blue hour to the
+  other scheme, and it rises again. The motion is in transitions.css, the dot's place in
+  layout.css, its colour in color.css.
+
+  The choice is kept (see ThemeColor.astro) until the visitor switches
+  back to what their system shows, which hands the page back to the
+  system.
+
+  When the system itself changes scheme while the page is open, the page
+  follows at once and the dot rises in the new scheme. That change is
+  usually made somewhere else (System Settings, Control Center, the clock
+  at sunset), so if the page is out of sight or another window has focus,
+  the rise waits until the visitor is back.
+*/
+---
+
+<script>
+  const tittle = document.querySelector<HTMLElement>(".tittle");
+  const button = document.querySelector<HTMLButtonElement>(".theme-switch");
+  const root = document.documentElement;
+  const system = window.matchMedia("(prefers-color-scheme: dark)");
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const applyTheme = (window as unknown as { applyTheme: (theme: string | null) => void }).applyTheme;
+
+  const TURN_AFTER_SET_MS = 200; // the scheme changes at the sky's halfway point, 0.8s in
+  const RISE_AFTER_TURN_MS = 50; // then the new dot rises
+
+  /*
+    While the sky turns, browser bars that take their colour from
+    theme-color (Chrome on Android, Safari before iOS 26) follow it: each
+    frame the sky's colour is written to the tags, and they are put back
+    at the end. Safari on iOS 26 and later ignores theme-color and tints
+    from the page's background, which changes only once (see color.css).
+  */
+  function followSky() {
+    const tags = [...document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')];
+    const colours = tags.map((tag) => tag.content);
+    let following = true;
+    const step = () => {
+      if (!following) return;
+      const sky = getComputedStyle(root).getPropertyValue("--sky-bg").trim();
+      tags.forEach((tag) => (tag.content = sky));
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+    return () => {
+      following = false;
+      tags.forEach((tag, i) => (tag.content = colours[i]));
+    };
+  }
+
+  const chosen = () => root.dataset.theme;
+  const systemTheme = () => (system.matches ? "dark" : "light");
+  const isDark = () => (chosen() ? chosen() === "dark" : system.matches);
+  const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
+
+  // Resolves when the animation of that name ends on the dot or its
+  // light, or after a margin past its length in case it never runs.
+  function ended(name: string, ms: number) {
+    return Promise.race([
+      new Promise<void>((done) => {
+        const onEnd = (e: AnimationEvent) => {
+          if (e.animationName !== name) return;
+          tittle?.removeEventListener("animationend", onEnd);
+          done();
+        };
+        tittle?.addEventListener("animationend", onEnd);
+      }),
+      wait(ms + 300),
+    ]);
+  }
+
+  function label() {
+    button?.setAttribute("aria-pressed", String(isDark()));
+  }
+
+  function toggle() {
+    const next = isDark() ? "light" : "dark";
+    // Choosing what the system shows anyway hands the page back to it.
+    const keep = next === systemTheme() ? null : next;
+    try {
+      if (keep) localStorage.setItem("theme", keep);
+      else localStorage.removeItem("theme");
+    } catch {}
+    applyTheme(keep);
+    label();
+  }
+
+  let busy = false;
+
+  async function rise() {
+    tittle?.classList.add("is-rising");
+    await ended("dot-rays", 1800); // the last of the light
+    tittle?.classList.remove("is-rising");
+  }
+
+  button?.addEventListener("click", async () => {
+    if (busy) return;
+    if (still.matches) return toggle();
+    busy = true;
+    // The sky turns through blue hour (color.css) while the dot sets and rises.
+    const sky = isDark() ? "to-day" : "to-night";
+    root.classList.add("is-turning", sky);
+    const stopFollowing = followSky();
+    tittle?.classList.add("is-setting");
+    await ended("dot-set", 600);
+    await wait(TURN_AFTER_SET_MS);
+    toggle();
+    await wait(RISE_AFTER_TURN_MS);
+    tittle?.classList.replace("is-setting", "is-rising");
+    await ended("dot-rays", 1800); // the last of the light
+    tittle?.classList.remove("is-rising");
+    root.classList.remove("is-turning", sky);
+    stopFollowing();
+    busy = false;
+  });
+
+  const inView = () => document.visibilityState === "visible" && document.hasFocus();
+  let waiting = false;
+  function whenBack() {
+    if (!inView()) return;
+    waiting = false;
+    window.removeEventListener("focus", whenBack);
+    document.removeEventListener("visibilitychange", whenBack);
+    setTimeout(rise, 400); // a moment, so the eye has landed on the page
+  }
+
+  system.addEventListener("change", () => {
+    label();
+    // With a choice made the page doesn't change, unless the system now
+    // agrees with it, in which case the page follows the system again.
+    if (chosen()) {
+      if (chosen() === systemTheme()) {
+        try {
+          localStorage.removeItem("theme");
+        } catch {}
+        applyTheme(null);
+      }
+      return;
+    }
+    if (busy || still.matches) return;
+    if (inView()) return void rise();
+    if (waiting) return;
+    waiting = true;
+    window.addEventListener("focus", whenBack);
+    document.addEventListener("visibilitychange", whenBack);
+  });
+
+  label();
+</script>

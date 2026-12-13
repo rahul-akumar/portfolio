@@ -3,8 +3,28 @@
   The colour a phone's browser gives its own bars around the page: the
   page's background in each scheme, so the bars read as part of it.
   Keep the two values in step with --color-bg in color.css.
+
+  A visitor who has chosen light or dark with the dot of the i (see
+  ThemeSwitch.astro) has that choice kept in localStorage. The script below
+  applies it before the page is drawn, on every page, so it never flashes
+  the system's scheme first, and points the bars at the chosen colour.
 */
 ---
 
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f1e8" />
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f1624" />
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#080e1a" />
+<script is:inline>
+  // Shared with ThemeSwitch.astro: "light", "dark", or null to follow the system.
+  window.applyTheme = (theme) => {
+    const root = document.documentElement;
+    if (theme) root.dataset.theme = theme;
+    else delete root.dataset.theme;
+    const [light, dark] = document.querySelectorAll('meta[name="theme-color"]');
+    light.media = theme ? (theme === "light" ? "all" : "not all") : "(prefers-color-scheme: light)";
+    dark.media = theme ? (theme === "dark" ? "all" : "not all") : "(prefers-color-scheme: dark)";
+  };
+  try {
+    const saved = localStorage.getItem("theme");
+    if (saved === "light" || saved === "dark") window.applyTheme(saved);
+  } catch {}
+</script>

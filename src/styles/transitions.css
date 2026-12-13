@@ -108,3 +108,68 @@
     transform: translateY(1.5rem) scale(0.97);
   }
 }
+
+/*
+  Changing scheme with the dot of the i: the dot sets, the page turns,
+  the dot rises (see ThemeSwitch.astro, and layout.css for its horizon).
+
+    0 - 0.6s      the dot sinks into the stem, ease-in-out: it eases off
+                  its place and slips under the horizon
+    0 - 1.6s      the sky turns with it, through blue hour (color.css)
+    0.85 - 1.85s  the dot rises again: it starts gently, since its first
+                  stretch is still under the stem, comes up, and slows to
+                  rest in its place
+    1.75 - 2.65s  once it has settled, its light: the rays draw outward
+                  and fade as they drift on. Nothing stays.
+
+  When the system changes scheme with the page open, only the rise plays:
+  the dot comes up in the new scheme. With reduced motion asked for,
+  none of it plays and the scheme changes at once.
+*/
+.tittle.is-setting .tittle-dot {
+  animation: dot-set 0.6s cubic-bezier(0.45, 0, 0.55, 1) both;
+}
+
+.tittle.is-rising .tittle-dot {
+  animation: dot-rise 1s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+/*
+  Far enough that the whole dot is under the slanted top of the stem:
+  its highest point has to drop 0.223em.
+*/
+@keyframes dot-set {
+  to {
+    translate: 0 0.24em;
+  }
+}
+
+@keyframes dot-rise {
+  from {
+    translate: 0 0.24em;
+  }
+}
+
+.tittle.is-rising .tittle-ray::before {
+  animation: dot-rays 0.9s 0.9s var(--ease-out) both;
+}
+
+/*
+  Each ray is uncovered from the dot outward, so it draws out at its own
+  shape rather than stretching, then drifts on a little and fades.
+*/
+@keyframes dot-rays {
+  0% {
+    opacity: 1;
+    clip-path: inset(0 100% 0 0);
+  }
+  35% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+  100% {
+    opacity: 0;
+    clip-path: inset(0 0 0 0);
+    transform: translateX(0.015em); /* a short drift: the rays pointing down must not reach the stem */
+  }
+}

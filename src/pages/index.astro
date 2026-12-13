@@ -1,6 +1,7 @@
 ---
 import VercelAnalytics from "../components/VercelAnalytics.astro";
 import ThemeColor from "../components/ThemeColor.astro";
+import ThemeSwitch from "../components/ThemeSwitch.astro";
 import SpeculationRules from "../components/SpeculationRules.astro";
 // Layout lives in layout.css, type in type.css, colour in color.css.
 // Fonts are set up in astro.config.mjs.
@@ -39,6 +40,7 @@ const phrases = (title: string) =>
     <title>Rahul Kumar · Product designer</title>
     <meta name="description" content="Rahul Kumar product designer portfolio." />
     <ThemeColor />
+    <ThemeSwitch />
     <SpeculationRules />
     <VercelAnalytics />
     <link rel="icon" href="/favicon.png" sizes="32x32" />
@@ -63,7 +65,7 @@ const phrases = (title: string) =>
           }
         </ul>
       </nav>
-      <h1>Product des<span class="tittle">i</span>gner</h1>
+      <h1 aria-label="Product designer">Product des<span class="tittle">i<span class="tittle-sky" aria-hidden="true"><span class="tittle-dot"></span></span><span class="tittle-light" aria-hidden="true"><span class="tittle-ray" style="--a: -180deg"></span><span class="tittle-ray" style="--a: -135deg"></span><span class="tittle-ray" style="--a: -90deg"></span><span class="tittle-ray" style="--a: -45deg"></span><span class="tittle-ray" style="--a: 0deg"></span><span class="tittle-ray" style="--a: 45deg"></span><span class="tittle-ray" style="--a: 135deg"></span></span><button class="theme-switch" type="button" aria-label="Dark mode"></button></span>gner</h1>
       <p class="supporting">{yearsOfExperience} years designing B2B SaaS</p>
     </header>
 
