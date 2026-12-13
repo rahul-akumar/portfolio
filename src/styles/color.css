@@ -7,46 +7,59 @@
   touch screen a tapped link would otherwise stay coloured afterwards. Accent on the background is 4.8:1 (passes WCAG AA for text).
 
   One exception, on purpose: the dot of the i in "designer" on the home
-  page is vermillion at rest, a signature rather than a signal.
+  page is vermillion at rest, a signature. It also turns out to respond:
+  it is the switch between light and dark (see Sunset, below).
 
   Text is an ink navy: blue-black ink on cream paper. The muted tone is a
   grey-blue from the same family so the years belong to the text.
   Contrast on the background: text 14.2:1, muted 5.3:1 (both pass WCAG AA).
 
-  Dark follows the visitor's system setting; there is no switch. It is the
-  same pair with the roles reversed: the cream becomes the text, unchanged,
-  and the ink becomes the page, taken a few steps darker so it reads as
-  night rather than as a blue theme. The muted tone and the accent are
-  lifted to keep their contrast: on the dark page text is 16.1:1, muted
-  5.6:1 and accent 5.0:1 (all pass WCAG AA). The light accent would be
-  3.4:1 there, too low for a hovered link.
+  Dark is the same pair with the roles reversed: the cream becomes the
+  text, and the ink becomes the page, taken down to a midnight navy so it
+  reads as night rather than as a blue theme, while still blue rather
+  than black. The cream is dimmed a step for the dark page: at full
+  strength, 17:1 against the navy, it glared and its edges bloomed. The
+  muted tone and the accent are lifted to keep their contrast: on the
+  dark page text is 14.3:1, muted 6.0:1 and accent 5.3:1 (all pass WCAG
+  AA). The light accent would be 3.6:1 there, too
+  low for a hovered link.
+
+  Which one shows: the visitor's system setting, unless they have chosen
+  the other with the dot of the i (see ThemeSwitch.astro). A choice is kept
+  as data-theme on the root, which only sets color-scheme; every colour
+  below is a light-dark() pair, so it follows on its own.
 */
 
 :root {
-  --color-bg: #f5f1e8;
-  --tone-text: #15213b;
-  --tone-muted: #5c6475;
+  --color-bg: light-dark(#f5f1e8, #080e1a);
+  --tone-text: light-dark(#15213b, #e2ddd2);
+  --tone-muted: light-dark(#5c6475, #8690a6);
   --tone-rule: color-mix(in srgb, var(--tone-text) 22%, transparent); /* the hairline between my name and the links; it follows the text tone into dark */
-  --color-accent: #c03d18;
-  /* Lifts the image in the full-screen view (see .figure-dialog img below). */
+  --color-accent: light-dark(#c03d18, #e8552c);
+  /*
+    The dot of the i: the sun by day, the light accent; the moon by night,
+    a pale gold, a colour of its own so it is still marked and not taken
+    for the text.
+  */
+  --color-dot: light-dark(#c03d18, #e6c27a);
+  /*
+    Lifts the image in the full-screen view (see .figure-dialog img
+    below). In light it is made from the ink; in dark a shadow made from
+    the text tone would glow, so it is black.
+  */
   --figure-shadow:
-    0 1px 2px color-mix(in srgb, var(--tone-text) 8%, transparent),
-    0 12px 32px color-mix(in srgb, var(--tone-text) 14%, transparent);
+    0 1px 2px light-dark(color-mix(in srgb, #15213b 8%, transparent), rgb(0 0 0 / 0.4)),
+    0 12px 32px light-dark(color-mix(in srgb, #15213b 14%, transparent), rgb(0 0 0 / 0.5));
 
   color-scheme: light dark;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-bg: #0f1624;
-    --tone-text: #f5f1e8;
-    --tone-muted: #8690a6;
-    --color-accent: #e8552c;
-    /* A shadow made from the text tone would glow here, so this one is black. */
-    --figure-shadow:
-      0 1px 2px rgb(0 0 0 / 0.4),
-      0 12px 32px rgb(0 0 0 / 0.5);
-  }
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 html {
@@ -114,19 +127,218 @@ button:focus-visible {
 }
 
 /*
-  The dot of the i in "designer". The letter stays one real glyph, the
-  font's own dot included: its colour is a background cut to the shape
-  of the text, vermillion above a hard stop and ink below. The stop falls
-  in the gap between the dot and the stem, which measures 0.144 to 0.176em
-  below the top of the letter's box at every size the title takes, so
-  0.16em clears both. The dot rises a hair above that box, so padding
-  (which does not change the line's height) extends the painted area to
-  keep it whole; the stop counts that padding too.
+  The dot of the i in "designer". The letter is one real glyph, but its
+  own dot is hidden and drawn again on a layer of its own, in vermillion,
+  so that it can move (see Sunset, below). The letter's colour is a
+  background cut to the shape of the text: clear above a hard stop and
+  ink below. The stop falls in the gap between the dot and the stem, so
+  only the stem shows. The dot rises a hair above the letter's box, so
+  padding (which does not change the line's height) extends the painted
+  area; the stop counts that padding too.
+
+  Sunset. The dot is also the switch between light and dark (see
+  ThemeSwitch.astro). Pressed, it sets: it sinks into the stem of the i,
+  which is its horizon, the page turns to the other scheme, and it rises
+  again. Where it sits is in layout.css, how it moves in transitions.css.
+
+  It is drawn from the font's own outline of the dot, not a circle, and
+  it stays drawn at rest rather than handing back to the font's dot: the
+  browser rounds the font's ascent to whole pixels, so the two can sit up
+  to half a pixel apart, and a hand-back would show as a tick.
 */
 .tittle {
   padding-block: 0.1em;
-  background: linear-gradient(var(--color-accent) calc(0.1em + 0.16em), var(--tone-text) 0);
+  background: linear-gradient(transparent calc(0.1em + 0.16em), var(--tone-text) 0);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
+
+/*
+  The light the dot gives as it rises, sun or moon: short rays in its
+  colour. Each ray is drawn by the typeface: the outline of Newsreader's
+  straight apostrophe, a stroke that tapers to a point, laid on its side
+  with the wide end at the dot. Its corners are softened a little, as
+  the font softens its own, and its point is rounded. Even lines of one
+  weight looked like an icon set beside a letter whose strokes swell and
+  taper.
+*/
+.tittle-ray::before {
+  background: var(--color-dot);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -105.5 499 211'%3E%3Cpath d='M14 -105.5H37L485 -24Q499 -21.5 499 -6.5Q499 8.5 485 11.4L37 105.5H14Q0 105.5 0 91.5V-91.5Q0 -105.5 14 -105.5Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -105.5 499 211'%3E%3Cpath d='M14 -105.5H37L485 -24Q499 -21.5 499 -6.5Q499 8.5 485 11.4L37 105.5H14Q0 105.5 0 91.5V-91.5Q0 -105.5 14 -105.5Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+}
+
+.tittle-dot {
+  background: var(--color-dot);
+  /* The dot's outline from Newsreader's i, display cut, in font units. */
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='132 1202 268 269'%3E%3Cpath transform='matrix(1 0 0 -1 0 2673)' d='M268 1202Q205 1202 168.5 1245Q132 1288 132 1341Q132 1394 168.5 1432.5Q205 1471 268 1471Q331 1471 365.5 1432.5Q400 1394 400 1341Q400 1288 365.5 1245Q331 1202 268 1202Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='132 1202 268 269'%3E%3Cpath transform='matrix(1 0 0 -1 0 2673)' d='M268 1202Q205 1202 168.5 1245Q132 1288 132 1341Q132 1394 168.5 1432.5Q205 1471 268 1471Q331 1471 365.5 1432.5Q400 1394 400 1341Q400 1288 365.5 1245Q331 1202 268 1202Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+}
+
+/*
+  Blue hour. When the dot is pressed, the page does not fade from one
+  scheme to the other: a straight fade from cream to navy passes through
+  a muddy grey-brown. It turns as a sky does, in step with the dot,
+  through colours chosen for each stage.
+
+  Evening, while the sun sets and the moon rises (1.6s):
+    0 - 0.45s    the cream warms a touch, an afterglow, as the sun nears
+                 the stem
+    0.45 - 1s    once it is down, the light goes: through a dusky blue to
+                 blue hour, a deep clear blue, as the moon comes up
+    1 - 1.6s     blue hour deepens into the midnight navy
+  Morning runs the other way: the navy lifts to blue hour while the moon
+  sets, pales to a dawn blue-grey, and takes a faint warm blush as the
+  sun rises, before settling to cream.
+
+  The text changes over in a quick step, 0.1s, where the sky is halfway,
+  so it is never hard to read for more than a moment. The page's colours
+  are taken over while it turns, and each run ends exactly on the new
+  scheme's own values, so handing back to them shows no seam. The scheme
+  itself changes at the halfway point too, with the text (see
+  ThemeSwitch.astro): the old dot is under the stem by then, so the new
+  one rises in its own colour, and the browser's own bars, which follow
+  the scheme, change when the page is halfway, not while it is still
+  light.
+*/
+@property --sky-bg {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f5f1e8;
+}
+
+@property --sky-text {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #15213b;
+}
+
+@property --sky-muted {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #5c6475;
+}
+
+html.is-turning {
+  --tone-text: var(--sky-text);
+  --tone-muted: var(--sky-muted);
+  animation: 1.6s linear both;
+}
+
+/*
+  The sky is drawn on a layer behind the page's content, across the full
+  width and the page's full height, not as the page's own background.
+  Safari on iOS tints its bars from the page's background and chases
+  every change to it, so a background that turned frame by frame made
+  its bars flicker. The page's background changes once, at the halfway
+  point, when the scheme does, and the browser follows that one change.
+*/
+html.is-turning body {
+  position: relative;
+}
+
+html.is-turning body::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 50vw);
+  width: 100vw;
+  z-index: -1;
+  background: var(--sky-bg);
+}
+
+html.is-turning.to-night {
+  animation-name: sky-to-night;
+}
+
+html.is-turning.to-day {
+  animation-name: sky-to-day;
+}
+
+@keyframes sky-to-night {
+  0% {
+    --sky-bg: #f5f1e8;
+    --sky-text: #15213b;
+    --sky-muted: #5c6475;
+  }
+  28% {
+    --sky-bg: #f3e3d3; /* afterglow */
+  }
+  47% {
+    --sky-text: #15213b;
+    --sky-muted: #5c6475;
+  }
+  50% {
+    --sky-bg: #6d7696; /* dusk */
+  }
+  53% {
+    --sky-text: #e2ddd2;
+    --sky-muted: #8690a6;
+  }
+  64% {
+    --sky-bg: #16244a; /* blue hour */
+  }
+  100% {
+    --sky-bg: #080e1a;
+    --sky-text: #e2ddd2;
+    --sky-muted: #8690a6;
+  }
+}
+
+/*
+  The morning does not hold dark and then surge: the light's brightness
+  follows one even ease from the first frame to the last, starting while
+  the moon is still setting and settling into the cream without a stop.
+  The stops are the same sky (blue hour, dawn, blush, cream), sampled every
+  tenth of the way so the ease survives the straight lines between them.
+*/
+@keyframes sky-to-day {
+  0% {
+    --sky-bg: #080e1a;
+    --sky-text: #e2ddd2;
+    --sky-muted: #8690a6;
+  }
+  10% {
+    --sky-bg: #0a1222;
+  }
+  20% {
+    --sky-bg: #121d3b; /* blue hour, before dawn */
+  }
+  30% {
+    --sky-bg: #253358;
+  }
+  40% {
+    --sky-bg: #445174;
+  }
+  47% {
+    --sky-text: #e2ddd2;
+    --sky-muted: #8690a6;
+  }
+  50% {
+    --sky-bg: #697494; /* dawn */
+  }
+  53% {
+    --sky-text: #15213b;
+    --sky-muted: #5c6475;
+  }
+  60% {
+    --sky-bg: #9198b3;
+  }
+  70% {
+    --sky-bg: #bebac3;
+  }
+  80% {
+    --sky-bg: #e3d5cf; /* blush, as the sun rises */
+  }
+  90% {
+    --sky-bg: #f4e9de;
+  }
+  100% {
+    --sky-bg: #f5f1e8;
+    --sky-text: #15213b;
+    --sky-muted: #5c6475;
+  }
+}
+

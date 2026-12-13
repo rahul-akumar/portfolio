@@ -311,3 +311,115 @@ ul {
     margin-bottom: 0;
   }
 }
+
+/*
+  The switch between light and dark sits on the dot of the i. It is an
+  empty button laid over the font's own dot, the same size and in the
+  same place, so the focus ring draws a circle around the dot.
+
+  Measured from the font (Newsreader, display cut, 2000 units to the em),
+  in the letter's box, which starts 0.1em above the font's ascent because
+  of the padding: the dot spans 0.066 to 0.2em across and 0.0995 to
+  0.234em down, so its centre is at 0.133em, 0.167em. The top of the
+  stem is the dot's horizon when it sets (see .tittle-sky below). The dot is
+  small, about 14px at the largest title and 4px on a phone, so the area
+  that takes a click or tap is a 44px circle around it.
+*/
+.tittle {
+  position: relative;
+}
+
+.theme-switch {
+  position: absolute;
+  left: 0.066em;
+  top: 0.0995em;
+  width: 0.134em;
+  height: 0.1345em;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  font-size: inherit; /* buttons don't inherit it, and the size above is in the title's em */
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.theme-switch::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 44px;
+  height: 44px;
+  translate: -50% -50%;
+  border-radius: 50%;
+}
+
+.theme-switch:focus-visible {
+  border-radius: 50%;
+}
+
+/*
+  The dot is drawn on its own layer (see color.css), inside a window
+  whose lower edge is the top of the stem: when it sets (see
+  transitions.css), it sinks into the stem and is hidden below that line,
+  as the sun is below the horizon.
+
+  The stem's top is a slanted serif, a straight line in the font from
+  (49, 964) to (376, 1055) in font units, rising to the right. Carried on
+  across the letter, that line is 0.3598em down at the letter's left edge
+  and 0.2763em down at 0.3em across, which clears the letter's width.
+*/
+.tittle-sky {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0.3em;
+  height: 0.36em;
+  clip-path: polygon(0 0, 100% 0, 100% 0.2763em, 0 0.3598em);
+  pointer-events: none;
+}
+
+.tittle-dot {
+  position: absolute;
+  left: 0.066em;
+  top: 0.0995em;
+  width: 0.134em;
+  height: 0.1345em;
+}
+
+/*
+  The rays hang off the dot's centre (see color.css), 45 degrees apart
+  all the way round but for straight down: there the stem's top is only
+  0.09em under the dot, so a ray would touch it, and the stem itself
+  stands in that direction. Each runs from 0.095 to 0.15em out from the
+  centre, so a little clear of the dot (radius 0.067em). The two pointing
+  down at an angle end 0.02em above the slanted top of the stem, and the
+  side ones stay clear of the letters on either side. They are measured
+  in em, so the drawing keeps its proportions at every size.
+*/
+.tittle-light {
+  position: absolute;
+  left: 0.133em;
+  top: 0.167em;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.tittle-ray {
+  position: absolute;
+  rotate: var(--a);
+}
+
+/* The apostrophe's proportions: 499 font units long, 211 across its wide end. */
+.tittle-ray::before {
+  content: "";
+  position: absolute;
+  left: 0.095em;
+  top: calc(0.055em * 211 / 499 / -2);
+  width: 0.055em;
+  height: calc(0.055em * 211 / 499);
+  opacity: 0;
+}
