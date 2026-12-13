@@ -183,14 +183,16 @@ button:focus-visible {
   through colours chosen for each stage.
 
   Evening, while the sun sets and the moon rises (1.6s):
-    0 - 0.45s    the cream warms a touch, an afterglow, as the sun nears
-                 the stem
-    0.45 - 1s    once it is down, the light goes: through a dusky blue to
+    0 - 0.45s    the cream warms to a pale rose, an afterglow, as the sun
+                 nears the stem
+    0.45 - 1s    once it is down, the light goes: through a mauve dusk to
                  blue hour, a deep clear blue, as the moon comes up
     1 - 1.6s     blue hour deepens into the midnight navy
   Morning runs the other way: the navy lifts to blue hour while the moon
-  sets, pales to a dawn blue-grey, and takes a faint warm blush as the
-  sun rises, before settling to cream.
+  sets, pales through a mauve dawn, and takes a rose blush as the sun
+  rises, before settling to cream. The rose and the mauve are kept muted,
+  each at the brightness of the plainer colour it replaced, so the dot
+  stays the one strong colour on the page.
 
   The text changes over in a quick step, 0.1s, where the sky is halfway,
   so it is never hard to read for more than a moment. The page's colours
@@ -264,14 +266,14 @@ html.is-turning.to-day {
     --sky-muted: #5c6475;
   }
   28% {
-    --sky-bg: #f3e3d3; /* afterglow */
+    --sky-bg: #f9dfdd; /* afterglow, a pale rose */
   }
   47% {
     --sky-text: #15213b;
     --sky-muted: #5c6475;
   }
   50% {
-    --sky-bg: #6d7696; /* dusk */
+    --sky-bg: #826f91; /* dusk, a muted mauve */
   }
   53% {
     --sky-text: #e2ddd2;
@@ -307,33 +309,33 @@ html.is-turning.to-day {
     --sky-bg: #121d3b; /* blue hour, before dawn */
   }
   30% {
-    --sky-bg: #253358;
+    --sky-bg: #283258;
   }
   40% {
-    --sky-bg: #445174;
+    --sky-bg: #4d4e73;
   }
   47% {
     --sky-text: #e2ddd2;
     --sky-muted: #8690a6;
   }
   50% {
-    --sky-bg: #697494; /* dawn */
+    --sky-bg: #786e93; /* dawn, a mauve */
   }
   53% {
     --sky-text: #15213b;
     --sky-muted: #5c6475;
   }
   60% {
-    --sky-bg: #9198b3;
+    --sky-bg: #a591b1;
   }
   70% {
-    --sky-bg: #bebac3;
+    --sky-bg: #cbb4c5;
   }
   80% {
-    --sky-bg: #e3d5cf; /* blush, as the sun rises */
+    --sky-bg: #ead1d5; /* a rose blush, as the sun rises */
   }
   90% {
-    --sky-bg: #f4e9de;
+    --sky-bg: #f7e7e2;
   }
   100% {
     --sky-bg: #f5f1e8;
@@ -341,4 +343,5 @@ html.is-turning.to-day {
     --sky-muted: #5c6475;
   }
 }
+
 
