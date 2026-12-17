@@ -281,8 +281,17 @@ html.is-turning.to-day {
     --sky-text: #e2ddd2;
     --sky-muted: #8690a6;
   }
-  64% {
-    --sky-bg: #16244a; /* blue hour */
+  60% {
+    --sky-bg: #4d4e73;
+  }
+  70% {
+    --sky-bg: #283258;
+  }
+  80% {
+    --sky-bg: #121d3b; /* blue hour */
+  }
+  90% {
+    --sky-bg: #0a1222;
   }
   100% {
     --sky-bg: #080e1a;
