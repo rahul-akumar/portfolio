@@ -225,7 +225,9 @@ button:focus-visible {
 html.is-turning {
   --tone-text: var(--sky-text);
   --tone-muted: var(--sky-muted);
-  animation: 1.6s linear both;
+  animation-duration: 1.6s;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
 }
 
 /*
